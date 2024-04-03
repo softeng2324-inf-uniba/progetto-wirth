@@ -65,7 +65,7 @@ Si suppone che lo studente abbia già installato sulla sua macchina l’ultima v
 - Creare il team scrivendo il nome prescelto e cliccando sul pulsante verde `Create team`.
 - Aspettare che GitHub Classroom cloni il repository base per te.
   ![configuringRepository](./img/configuringRepository.png)
-- *Fai un refresh della pagina web per verificare il completamento.
+- Fai un refresh della pagina web per verificare il completamento.
   ![readyToGo](./img/readyToGo.png)
 - Comunicare al docente in chat l'esito della creazione.
 - Comunicare agli altri componenti del gruppo il link di assegnazione del progetto precedentemente inviato dal docente.
@@ -79,7 +79,7 @@ Si suppone che lo studente abbia già installato sulla sua macchina l’ultima v
   ![joinClassroom](./img/joinClassroom.png)
 - Unisciti al tuo team cliccando il corrispondente pulsante `Join`
    ![joinTeam](./img/joinTeam.png)
-   **Se non trovi il team è probabile che l'assignment sia stato accettato prima della creazione del team. Fermarsi e avvisare il componente designato dal.
+   *Se non trovi il team è probabile che l'assignment sia stato accettato prima della creazione del team. Fermarsi e avvisare il componente designato dal.
 
 - Se ti sei unito a un team già creato, dovrai prima confermare la scelta e quindi avrai subito la conferma.
    ![promptAcceptAssginment](./img/promptAcceptAssginment.png)
@@ -202,7 +202,7 @@ Come prima attività, è necessario clonare il repository remoto sulla propria m
 - Da terminale con shell bash spostarsi attraverso il comando *cd* nella cartella scelta al passo precedente;
 - Scrivere il comando `git clone <url>` , dove l’url è quello visibile da GitHub premendo il bottone *Clone or Download*, in alto a destra nell’interfaccia. Ad esempio:
 
-![Clone button](img/guida-studente/cloneusingurl.png)
+![Clone button](img/cloneusingurl.PNG)
 
 Se l’operazione è andata a buon fine, sarà possibile importare il progetto nell'IDE con cui intendete lavorare.
 
