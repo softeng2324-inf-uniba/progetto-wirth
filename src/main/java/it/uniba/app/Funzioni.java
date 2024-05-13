@@ -14,17 +14,16 @@ public class Funzioni {
         
     }
     public void help(){
-            System.out.println("Ecco i comandi disponibili:");
-            System.out.println("- Gioca; ");
-            System.out.println("- Vuoto; ");
-            System.out.println("- Tavoliere; ");
-            System.out.println("- Qualimosse; ");
-            System.out.println("- Abbandona; ");
-            System.out.println("- Esci; ");
+        
+            System.out.println("Ecco la lista dei comandi disponibili. Ognuno di questi presenta una funzionalita' utile per il gioco.");
+            System.out.println(" /Gioca ");
+            System.out.println(" /Vuoto ");
+            System.out.println(" /Tavoliere ");
+            System.out.println(" /Qualimosse ");
+            System.out.println(" /Abbandona ");
+            System.out.println(" /Esci ");
 
         }
-
-    
     
     
 }
