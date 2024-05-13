@@ -3,7 +3,7 @@ package it.uniba.app;
 /**
  * Main class of the application.
  */
-public final class App {
+private final class App {
 
     /**
      * Entrypoint of the application.
