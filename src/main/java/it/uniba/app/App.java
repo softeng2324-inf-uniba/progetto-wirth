@@ -11,9 +11,7 @@ public final class App {
      * @param args command line arguments
      */
     public static void main(final String[] args) {
-        
-        Funzioni f = new Funzioni();
-        f.help();
+        // Chiamata diretta al metodo statico help() della classe Funzioni
+        Funzioni.help();
     }
-    
 }
