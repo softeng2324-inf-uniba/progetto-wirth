@@ -25,9 +25,10 @@ public class Funzioni {
         System.out.println("/Esci - Dopo aver chiesto conferma, se e' positiva l'app si chiude. Altrimenti continua.");
     }
     /*
-    * La funzione ha il compito di chiudere il gioco in maniera corretta.*/
-    public void chiusura_gioco() { 
+    * La funzione ha il compito di chiudere il gioco in maniera corretta.
+    * Viene eseguito dopo aver digitato /esci.*/
+    public void chiusuragioco() {
         System.out.println("Stai uscendo dal gioco in maniera corretta.");
-        System.exit(0);        
+        System.exit(0);
     }
 }
