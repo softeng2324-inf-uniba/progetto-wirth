@@ -10,7 +10,7 @@ package it.uniba.app;
 public class Funzioni {
     /**
      * Costruttore per Funzioni.*/
-    public Funzioni() {
+    private Funzioni() {
         // Costruttore vuoto.
     }
     /**
