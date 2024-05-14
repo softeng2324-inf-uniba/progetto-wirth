@@ -11,7 +11,6 @@ public final class App {
     public String getGreeting() {
         return "Hello World!!!";
     }
-    
     /**
      * Entrypoint of the application.
      * @param args command line arguments
