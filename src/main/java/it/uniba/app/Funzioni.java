@@ -6,23 +6,17 @@ package it.uniba.app;
 
 /**
  * Funzioni Class.
- * <<Boundary>>
- * 
- * 
- * @autor andrea patruno
- */
+ * <<Boundary>>*/
 public class Funzioni {
     
     /**
-     * Costruttore per Funzioni
-     */
+     * Costruttore per Funzioni*/
     public Funzioni() {
-        // Costruttore vuoto
+        // Costruttore vuoto.
     }
     
     /**
-     * Lista dei comandi per l'utente
-     */
+     * Lista dei comandi per l'utente*/
     public void help() {
         System.out.println("Ecco la lista dei comandi disponibili.");
         System.out.println("/Gioca - Mostra le pedine in posizione iniziale.");
