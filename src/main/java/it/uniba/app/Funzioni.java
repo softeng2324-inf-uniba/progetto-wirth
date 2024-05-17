@@ -23,11 +23,10 @@ public class Funzioni {
      */
     public void menu() {
         Scanner scanner; // Inizializzazione scanner
-        scanner = new Scanner(System.in, "UTF8");
         Tavoliere tavolo = new Tavoliere();
         String input;
         do {
-            input = scanner.nextLine(); // Inserisce l'input dell'utente nella stringa
+            input = scan(); // Inserisce l'input dell'utente nella stringa
             switch (input.toLowerCase()) { // Converte l'input in minuscolo.
                 case "/help":
                     help();
@@ -53,9 +52,18 @@ public class Funzioni {
                     System.out.println("Comando non riconosciuto. Digita /help per visualizzare l'elenco dei comandi.");
             }
         } while (!input.equalsIgnoreCase("esci")); // Confronta l'input con "esci" senza contare maiuscole.
-    scanner.close();
+
     }
 
+    /**
+     * Lista dei comandi per l'utente.
+     */
+    public String scan() {
+        try (Scanner s = new Scanner(System.in, "UTF8")) {
+            return s.hasNextLine() ? s.nextLine() : "";
+        }
+        
+    }
     /**
      * Lista dei comandi per l'utente.
      */
