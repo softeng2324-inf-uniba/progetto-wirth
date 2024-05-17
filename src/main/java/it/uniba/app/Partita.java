@@ -9,5 +9,5 @@ package it.uniba.app;
  * @author andre
  */
 public class Partita {
-    
+
 }

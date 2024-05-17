@@ -22,40 +22,7 @@ public class Funzioni {
      * Permette all'utente di inserire comandi per eseguire diverse azioni.
      */
     public void menu() {
-        Scanner scanner;  //Inizializzazione scanner
-        scanner = new Scanner(System.in);
-        Tavoliere tavolo = new Tavoliere();
-        String input;
-        do {
-            input = scanner.nextLine(); // Inserisce l'input dell'utente nella stringa
-            switch (input.toLowerCase()) { // Converte l'input in minuscolo.
-                case "/help":
-                    help();
-                    break;
-                case "/esci":
-                    chiusuragioco();
-                    break;
-                case "/gioca":
-                    break;
-                case "/vuoto":
-                    tavolo.stampa();
-                    break;
-                case "/tavoliere":
-                    System.out.println("Non sei ancora in partita, digita /gioca per iniziare una nuova partita.");
-                    break;
-                case "/qualimosse":
-                System.out.println("Non sei ancora in partita, digita /gioca per iniziare una nuova partita.");
-                    break;
-                case "/abbandona":
-                System.out.println("Non sei ancora in partita, digita /gioca per iniziare una nuova partita.");
-                    break;
-                default:
-                    System.out.println("Comando non riconosciuto. Digita /help per visualizzare l'elenco dei comandi.");
-            }
-        } while (!input.equalsIgnoreCase("esci")); // Confronta l'input con "esci" senza contare maiuscole.
-        scanner.close();
     }
-    
     /**
      * Lista dei comandi per l'utente.
      */
@@ -74,8 +41,8 @@ public class Funzioni {
      * Viene eseguito dopo aver digitato /esci.
      */
     public static void chiusuragioco() {
+        Scanner scanner = new Scanner(System.in, "UTF-8");
         System.out.println("Sei sicuro di voler uscire dal gioco?(si/no)");
-        Scanner scanner = new Scanner(System.in, "UTF8");
         String input = scanner.nextLine();
     do {
         if (input.equalsIgnoreCase("si")) {
@@ -85,6 +52,6 @@ public class Funzioni {
         System.out.println("Sei ancora in partita");
         }
         } while (!input.equalsIgnoreCase("no"));
-        scanner.close();
+    scanner.close();
   }
 }
