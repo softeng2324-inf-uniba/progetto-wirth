@@ -21,12 +21,12 @@ public class Funzioni {
      * Metodo che gestisce il menu principale dell'applicazione.
      * Permette all'utente di inserire comandi per eseguire diverse azioni.
      */
-    public void menu() {
-        Scanner scanner; // Inizializzazione scanner
+    public void menu(Scanner scan) {
+        // Scanner scanner;  Inizializzazione scanner.
         Tavoliere tavolo = new Tavoliere();
         String input;
         do {
-            input = scan(); // Inserisce l'input dell'utente nella stringa
+            input = scan.nextLine(); // Inserisce l'input dell'utente nella stringa
             switch (input.toLowerCase()) { // Converte l'input in minuscolo.
                 case "/help":
                     help();
@@ -58,11 +58,11 @@ public class Funzioni {
     /**
      * Lista dei comandi per l'utente.
      */
-    public String scan() {
+    /*public String scan() {
         try (Scanner s = new Scanner(System.in, "UTF8")) {
             return s.nextLine();
         }
-    }
+    }*/
     /**
      * Lista dei comandi per l'utente.
      */
