@@ -4,10 +4,11 @@
  */
 package it.uniba.app;
 
+import java.util.Scanner;
+
 /**
  * Funzioni Class.
- * <<Boundary>>
- */
+ * <<Boundary>> */
 public class Funzioni {
     /**
      * Costruttore per Funzioni.
@@ -28,14 +29,22 @@ public class Funzioni {
         System.out.println("/Abbandona - Se si conferma, il giocatore esce dalla partita.");
         System.out.println("/Esci - Dopo aver chiesto conferma, se è positiva l'app si chiude. Altrimenti continua.");
     }
-
     /**
      * La funzione ha il compito di chiudere il gioco in maniera corretta.
      * Viene eseguito dopo aver digitato /esci.
      */
     public static void chiusuragioco() {
+        System.out.println("Sei sicuro di voler uscire dal gioco?(si/no)");
+        Scanner scanner = new Scanner(System.in);
+        String input = scanner.nextLine();
+    do {
+        if (input.equalsIgnoreCase("si")) {
         System.out.println("Stai uscendo dal gioco in maniera corretta.");
         System.exit(0);
-    }
+        } else if (input.equalsIgnoreCase("no")) {
+        System.out.println("Sei ancora in partita");
+        }
+        } while (!input.equalsIgnoreCase("no"));
+        scanner.close();
+  }
 }
-
