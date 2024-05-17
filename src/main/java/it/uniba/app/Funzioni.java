@@ -29,7 +29,6 @@ public class Funzioni {
         System.out.println("/Abbandona - Se si conferma, il giocatore esce dalla partita.");
         System.out.println("/Esci - Dopo aver chiesto conferma, se è positiva l'app si chiude. Altrimenti continua.");
     }
-
     /**
      * La funzione ha il compito di chiudere il gioco in maniera corretta.
      * Viene eseguito dopo aver digitato /esci.
@@ -48,4 +47,3 @@ public class Funzioni {
         } while (!input.equalsIgnoreCase("no"));
   }
 }
-
