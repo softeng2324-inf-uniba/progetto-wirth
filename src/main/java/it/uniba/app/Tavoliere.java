@@ -26,7 +26,6 @@ public class Tavoliere {
             }
         }
     }
-    
     /**
      *  Metodo implementato per eseguire la stampa del tavolo.
      */
