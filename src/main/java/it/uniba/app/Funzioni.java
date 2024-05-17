@@ -75,7 +75,7 @@ public class Funzioni {
      */
     public static void chiusuragioco() {
         System.out.println("Sei sicuro di voler uscire dal gioco?(si/no)");
-        Scanner scanner = new Scanner(System.in);
+        Scanner scanner = new Scanner(System.in, "UTF8");
         String input = scanner.nextLine();
     do {
         if (input.equalsIgnoreCase("si")) {
