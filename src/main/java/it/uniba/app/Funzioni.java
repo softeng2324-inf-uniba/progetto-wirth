@@ -8,8 +8,7 @@ import java.util.Scanner;
 
 /**
  * Funzioni Class.
- * <<Boundary>>
- */
+ * <<Boundary>> */
 public class Funzioni {
     /**
      * Costruttore per Funzioni.
@@ -43,8 +42,7 @@ public class Funzioni {
         if (input.equalsIgnoreCase("si")) {
         System.out.println("Stai uscendo dal gioco in maniera corretta.");
         System.exit(0);
-        }
-        else if(input.equalsIgnoreCase("no")) {
+        } else if (input.equalsIgnoreCase("no")) {
         System.out.println("Sei ancora in partita");
         }
         } while (!input.equalsIgnoreCase("no"));
