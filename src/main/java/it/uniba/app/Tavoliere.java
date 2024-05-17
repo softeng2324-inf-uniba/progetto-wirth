@@ -27,6 +27,6 @@ public class Tavoliere {
         }
     }
     public final Cella[][] getTavolo() {
-        return this.tavolo;
+        return tavolo.clone();
     }
 }
