@@ -45,5 +45,6 @@ public class Funzioni {
         System.out.println("Sei ancora in partita");
         }
         } while (!input.equalsIgnoreCase("no"));
+        scanner.close();
   }
 }
