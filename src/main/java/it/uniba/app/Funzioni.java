@@ -22,7 +22,8 @@ public class Funzioni {
      * Permette all'utente di inserire comandi per eseguire diverse azioni.
      */
     public void menu() {
-        Scanner scanner = new Scanner(System.in); // Inizializzazione scanner
+        Scanner scanner; // Inizializzazione scanner
+        scanner = new Scanner(System.in, "UTF8");
         Tavoliere tavolo = new Tavoliere();
         String input;
         do {
@@ -74,7 +75,7 @@ public class Funzioni {
      */
     public static void chiusuragioco() {
         System.out.println("Sei sicuro di voler uscire dal gioco?(si/no)");
-        Scanner scanner = new Scanner(System.in);
+        Scanner scanner = new Scanner(System.in, "UTF8");
         String input = scanner.nextLine();
     do {
         if (input.equalsIgnoreCase("si")) {
