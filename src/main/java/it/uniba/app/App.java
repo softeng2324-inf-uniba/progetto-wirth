@@ -1,5 +1,5 @@
 package it.uniba.app;
-import java.util.Scanner;
+
 /**
  * Main class of the application.
  */
@@ -18,10 +18,8 @@ public final class App {
      */
     public static void main(final String[] args) {
         Funzioni f = new Funzioni();
-        System.out.println("Benvenuto in ATAX!");
+        System.out.println("Benvenuto in ATAXX!");
         System.out.println("Digita help per visualizzare i comandi.");
-        Scanner s = new Scanner(System.in);
-        f.menu(s);
-        s.close();
+        f.menu();
     }
 }
