@@ -22,5 +22,6 @@ public final class App {
         System.out.println("Digita help per visualizzare i comandi.");
         Scanner s = new Scanner(System.in);
         f.menu(s);
+        s.close();
     }
 }
