@@ -60,9 +60,8 @@ public class Funzioni {
      */
     public String scan() {
         try (Scanner s = new Scanner(System.in, "UTF8")) {
-            return s.hasNextLine() ? s.nextLine() : "";
+            return s.nextLine();
         }
-        
     }
     /**
      * Lista dei comandi per l'utente.
