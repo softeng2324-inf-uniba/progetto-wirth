@@ -27,14 +27,6 @@ public class Tavoliere {
         }
     }
     public final Cella[][] getTavolo() {
-        return tavolo;
-    }
-
-    /**
-     * Metodo setter di tavolo.
-     * @param t
-     */
-    public final void setTavolo(final Cella[][] t) {
-        this.tavolo = t;
+        return this.tavolo;
     }
 }
