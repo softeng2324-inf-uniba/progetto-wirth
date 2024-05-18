@@ -22,6 +22,52 @@ public class Funzioni {
      * Permette all'utente di inserire comandi per eseguire diverse azioni.
      */
     public void menu() {
+        Tavoliere tavolo = new Tavoliere();
+        Scanner scanner = new Scanner(System.in, "UTF-8");
+        String input = null;
+
+        try {
+            do {
+                if (scanner.hasNextLine()) {
+                    input = scanner.nextLine(); // Inserisce l'input dell'utente nella stringa
+                    switch (input.toLowerCase()) { // Converte l'input in minuscolo.
+                        case "/help":
+                            help();
+                            break;
+                        case "/esci":
+                            chiusuragioco();
+                            break;
+                        case "/gioca":
+                            System.out.println("Inizia una nuova partita...");
+                            // Qui puoi aggiungere il codice per iniziare una nuova partita
+                            break;
+                        case "/vuoto":
+                            tavolo.stampa();
+                            break;
+                        case "/tavoliere":
+                            System.out.println("Prima digita /gioca per avviare una nuova partita");
+                            break;
+                        case "/qualimosse":
+                            System.out.println("Prima digita /gioca per avviare una nuova partita");
+                            break;
+                        case "/abbandona":
+                            System.out.println("Prima digita /gioca per avviare una nuova partita");
+                            break;
+                        default:
+                            System.out.println("Prima digita /gioca per avviare una nuova partita");
+                    }
+                } else {
+                    // Gestisci la condizione in cui non ci sono più linee di input
+                    System.out.println("Nessuna linea trovata. Uscita dal programma.");
+                    break;
+                }
+            } while (input == null || !input.equalsIgnoreCase("/esci"));
+            // Confronta l'input con "esci" senza contare maiuscole.
+        } catch (Exception e) {
+            e.printStackTrace(); // Stampa l'eccezione per il debug
+        } finally {
+            scanner.close(); // Assicurati di chiudere lo scanner nel blocco finally
+        }
     }
     /**
      * Lista dei comandi per l'utente.
@@ -54,4 +100,5 @@ public class Funzioni {
         } while (!input.equalsIgnoreCase("no"));
     scanner.close();
   }
+
 }
