@@ -38,8 +38,7 @@ public class Funzioni {
                             chiusuragioco();
                             break;
                         case "/gioca":
-                            System.out.println("Inizia una nuova partita...");
-                            // Qui puoi aggiungere il codice per iniziare una nuova partita
+                            gioca(scanner, tavolo);
                             break;
                         case "/vuoto":
                             tavolo.stampa(false);
@@ -101,4 +100,22 @@ public class Funzioni {
     scanner.close();
   }
 
+  /**
+     * Metodo che inizia una nuova partita.
+     * 
+     * @param s         Scanner per leggere l'input dell'utente
+     * @param tavoletto Tavoliere che rappresenta il tabellone di gioco
+     */
+    public void gioca(final Scanner s, final Tavoliere tavolo) {
+        Partita p = new Partita();
+        Cella matrice[][] = tavolo.getTavolo();
+        Pedina p1 = new Pedina("BLU");
+        Pedina p2 = new Pedina("RED");
+        matrice[0][0].setValore(p2);
+        matrice[6][6].setValore(p2);
+        matrice[0][6].setValore(p1);
+        matrice[6][0].setValore(p1);
+        tavolo.stampa(false);
+        p.iniziapartita(s, tavolo, this);
+    }
 }
