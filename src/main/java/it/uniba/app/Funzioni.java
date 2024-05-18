@@ -42,7 +42,7 @@ public class Funzioni {
                             // Qui puoi aggiungere il codice per iniziare una nuova partita
                             break;
                         case "/vuoto":
-                            tavolo.stampa();
+                            tavolo.stampa(false);
                             break;
                         case "/tavoliere":
                             System.out.println("Prima digita /gioca per avviare una nuova partita");
