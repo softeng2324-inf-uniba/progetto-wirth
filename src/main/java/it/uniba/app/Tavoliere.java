@@ -29,18 +29,18 @@ public class Tavoliere {
     /**
      *  Metodo implementato per eseguire la stampa del tavolo.
      */
-    public final void stampa() {
-        System.out.print("    ");
+    public final void stampa(final boolean b) {
+        System.out.print("     ");
         for (int i = 0; i < DIMENSION; i++) {
             char lettera = (char) ('A' + i);
-            System.out.print(" " + lettera + "\t ");
+            System.out.print("" + lettera + "\t ");
         }
         System.out.println();
         // Stampare la matrice con numeri di righe e colonne
         for (int i = 0; i < DIMENSION; i++) {
             System.out.print((i + 1) + "  |"); // Numeri di riga
             for (int j = 0; j < DIMENSION; j++) {
-                if (tavolo[i][j].getValore() != null) {
+                if (tavolo[i][j].getValore() != null && b) {
                     System.out.print((tavolo[i][j].getValore()));
                     System.out.print(" |");
                 } else {
