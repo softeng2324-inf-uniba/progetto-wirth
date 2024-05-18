@@ -38,7 +38,7 @@ public class Funzioni {
                             chiusuragioco();
                             break;
                         case "/gioca":
-                            gioca(scanner, tavolo);
+                            gioca(scanner);
                             break;
                         case "/vuoto":
                             tavolo.stampa(false);
@@ -103,16 +103,10 @@ public class Funzioni {
   /**
      * Metodo che inizia una nuova partita.
      * @param s Scanner per leggere l'input dell'utente
-     * @param tavolo Tavoliere che rappresenta il tabellone di gioco
      */
-    public void gioca(final Scanner s, final Tavoliere tavolo) {
+    public void gioca(final Scanner s) {
+        Tavoliere tavolo = new Tavoliere();
         Partita p = new Partita(tavolo);
-        Pedina p1 = new Pedina("BLU");
-        Pedina p2 = new Pedina("RED");
-        tavolo.getTavolo()[0][0].setValore(p2);
-        tavolo.getTavolo()[tavolo.getDimension() - 1][tavolo.getDimension() - 1].setValore(p2);
-        tavolo.getTavolo()[0][tavolo.getDimension() - 1].setValore(p1);
-        tavolo.getTavolo()[tavolo.getDimension() - 1][0].setValore(p1);
         tavolo.stampa(true);
         p.iniziapartita(s, this);
     }

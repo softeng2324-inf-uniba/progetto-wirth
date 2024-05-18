@@ -9,28 +9,29 @@ package it.uniba.app;
  * <<Entity>>
  */
 public class Pedina {
-    private String valore;
-    public static final int BLU = 0x1F535;
-    public static final int RED = 0x1F534;
+    private int colore;
 
     /**
      * Costruttore di pedina.
-     * @param colore
+     * @param c
      */
-    public Pedina(final String colore) {
-      this.valore = colore;
+    public Pedina(final int c) {
+      this.colore = c;
     }
 
     /**
      * Funzione get che ritorna il codice unicode delle pedine.
      * @return
      */
-    public final String getValoreP() {
-      if (valore.equals("BLU")) {
-        return new String(Character.toChars(BLU));
-      } else {
-        return new String(Character.toChars(RED));
-      }
+    public String getValoreP() {
+      return new String(Character.toChars(this.colore));
     }
-}
 
+    /**
+     * Funzione set che imposta il colore della pedina.
+     * @param c
+     */
+    public void setColore(final int c) {
+      this.colore = c;
+  }
+}

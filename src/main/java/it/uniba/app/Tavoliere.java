@@ -25,6 +25,12 @@ public class Tavoliere {
                 tavolo[i][j] = new Cella();
             }
         }
+        Pedina pblu = new Pedina(Unicode.BLU);
+        Pedina pred = new Pedina(Unicode.RED);
+        this.tavolo[0][0].setPed(pred);
+        this.tavolo[0][Tavoliere.DIMENSION - 1].setPed(pblu);
+        this.tavolo[Tavoliere.DIMENSION - 1][0].setPed(pblu);
+        this.tavolo[Tavoliere.DIMENSION - 1][Tavoliere.DIMENSION - 1].setPed(pred);
     }
     /**
      *  Metodo implementato per eseguire la stampa del tavolo.
@@ -40,12 +46,17 @@ public class Tavoliere {
         for (int i = 0; i < DIMENSION; i++) {
             System.out.print((i + 1) + "  |"); // Numeri di riga
             for (int j = 0; j < DIMENSION; j++) {
-                if (tavolo[i][j].getValore() != null && b) {
-                    System.out.print((tavolo[i][j].getValore()));
-                    System.out.print(" |");
+                if (b) {
+                    if (this.tavolo[i][j].getStato()) {
+                        System.out.print((tavolo[i][j].getPed().getValoreP()));
+                        System.out.print(" |");
+                    } else {
+                        // Stampa delle caselle vuote
+                        System.out.print("   |");
+                    }
                 } else {
-                    System.out.print("   |");
                     // Stampa delle caselle vuote
+                    System.out.print("   |");
                 }
             }
             System.out.print(" " + (i + 1)); // Numeri di riga
@@ -62,7 +73,7 @@ public class Tavoliere {
             char lettera = (char) ('A' + t);
             System.out.print(" " + lettera + "\t ");
         }
-
+        System.out.println();
     }
     public final Cella[][] getTavolo() {
         return tavolo.clone();
