@@ -11,18 +11,22 @@ import java.util.Scanner;
  * @author andre
  */
 public class Partita {
-
-    /**
+    private final Tavoliere tavolo;
+   /**
    * Costruttore vuoto della classe Partita.
+   * @param t
    */
-  public Partita() {
+  public Partita(Tavoliere t) {
+      this.tavolo = t;
   }
 
   /**
    * Metodo che avvia una nuova partita, interpretando i comandi inseriti
    * dall'utente.
+     * @param s
+     * @param f
    */
-  public void iniziapartita(final Scanner s, final Tavoliere t, final Funzioni f) {
+  public void iniziapartita(final Scanner s, final Funzioni f) {
     String input;
     boolean bool = true;
     do {
@@ -43,10 +47,10 @@ public class Partita {
           System.out.println("Sei già in partita.");
           break;
         case "/vuoto":
-          t.stampa(true);
+          this.tavolo.stampa(true);
           break;
         case "/tavoliere":
-          t.stampa(false);
+          this.tavolo.stampa(false);
           break;
         case "/qualimosse":
           break;
@@ -56,4 +60,37 @@ public class Partita {
 
     } while (bool);
   }
+  
+  public final int contaPedine(final boolean quitter) {
+        int cont1 = 0;
+        int cont2 = 0;
+        for (int i = 0; i < 7; i++) {
+            for (int j = 0; j < 7; j++) {
+                if (this.tavolo.getTavolo()[i][j].getValore().equals(new String(Character.toChars(0x1F535)))) {
+                    cont1 = cont1 + 1;
+                } else if (this.tavolo.getTavolo()[i][j].getValore().equals(new String(Character.toChars(0x1F534)))) {
+                    cont2 = cont2 + 1;
+                }
+            }
+        }
+        if (quitter) {
+            return cont1;
+        } else {
+            return cont2;
+        }
+    }
+  
+    /**
+     * Ritorna la stringa del giocatore nel turno attuale.
+     * 
+     * @param turno
+     * @return
+     */
+    public final String getGiocatore(final boolean turno) {
+        if (turno) {
+            return "RED";
+        } else {
+            return "BLU";
+        }
+    }
 }

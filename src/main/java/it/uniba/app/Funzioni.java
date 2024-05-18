@@ -106,7 +106,7 @@ public class Funzioni {
      * @param tavolo Tavoliere che rappresenta il tabellone di gioco
      */
     public void gioca(final Scanner s, final Tavoliere tavolo) {
-        Partita p = new Partita();
+        Partita p = new Partita(tavolo);
         Pedina p1 = new Pedina("BLU");
         Pedina p2 = new Pedina("RED");
         tavolo.getTavolo()[0][0].setValore(p2);
@@ -114,6 +114,6 @@ public class Funzioni {
         tavolo.getTavolo()[0][tavolo.getDimension() - 1].setValore(p1);
         tavolo.getTavolo()[tavolo.getDimension() - 1][0].setValore(p1);
         tavolo.stampa(true);
-        p.iniziapartita(s, tavolo, this);
+        p.iniziapartita(s, this);
     }
 }
