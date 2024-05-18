@@ -67,4 +67,8 @@ public class Tavoliere {
     public final Cella[][] getTavolo() {
         return tavolo.clone();
     }
+
+    public final int getDimension() {
+        return DIMENSION;
+    }
 }
