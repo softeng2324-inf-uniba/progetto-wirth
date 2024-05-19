@@ -32,6 +32,26 @@ public class Tavoliere {
         this.tavolo[Tavoliere.DIMENSION - 1][0].setPed(pblu);
         this.tavolo[Tavoliere.DIMENSION - 1][Tavoliere.DIMENSION - 1].setPed(pred);
     }
+
+    /**
+   * Costruttore di copia di Tavoliere.
+   * @param t
+   */
+    public Tavoliere(final Tavoliere t) {
+        this.tavolo = new Cella[DIMENSION][DIMENSION];
+        for (int i = 0; i < DIMENSION; i++) {
+            for (int j = 0; j < DIMENSION; j++) {
+                this.tavolo[i][j] = new Cella();
+            }
+        }
+        for (int i = 0; i < DIMENSION; i++) {
+            for (int j = 0; j < DIMENSION; j++) {
+                if (t.tavolo[i][j].getStato()) {
+                    this.tavolo[i][j].setPed(t.tavolo[i][j].getPed());
+                }
+            }
+        }
+    }
     /**
      *  Metodo implementato per eseguire la stampa del tavolo.
      */
@@ -75,11 +95,28 @@ public class Tavoliere {
         }
         System.out.println();
     }
+
     public final Cella[][] getTavolo() {
         return tavolo.clone();
     }
 
-    public final int getDimension() {
-        return DIMENSION;
+    /**
+     * Funzione che restituisce true se e solo se cella2 è adiacente a cella1.
+     * @param i righe cella1.
+     * @param j colonne cella1.
+     * @param k righe cella2.
+     * @param l colonne cella2.
+     * @return
+     */
+    public final boolean isAdiacente(final int i, final int j, final int k, final int l) {
+        Boolean b = false;
+        for (int x = i - 1; x <= i + 1; x++) {
+            for (int y = j - 1; y <= j + 1; y++) {
+                if (x == k && y == l) {
+                    b = true;
+                }
+            }
+        }
+        return b;
     }
 }
