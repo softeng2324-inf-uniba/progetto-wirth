@@ -55,6 +55,7 @@ public class Partita {
           this.tavolo.stampa(true);
           break;
         case "/qualimosse":
+          qualimosse(true);
           break;
         default:
           System.out.println("Comando non riconosciuto. Digita /help per visualizzare l'elenco dei comandi.");
@@ -112,4 +113,80 @@ public class Partita {
       return contRed;
     }
   }
+
+  /**
+   * Funzione che stampa il tavolo con le mosse possibili del giocatore
+   * chiamante.
+   * @param b
+   */
+  public void qualimosse(final Boolean b) {
+    int colorep;
+    if (b) {
+      colorep = Unicode.BLU;
+    } else {
+      colorep = Unicode.RED;
+    }
+    Tavoliere t = new Tavoliere(this.tavolo);
+
+    mosseGialle(colorep, t);
+    mosseDistanza(colorep, t);
+    t.stampa(true);
+  }
+
+  /**
+   * Metodo che setta lo sfondo tutte le celle adiacenti alle pedine del giocatore chiamante
+   * come GIALLE.
+   * @param color colore del giocatore chiamante.
+   * @param t tavolo.
+   */
+  public void mosseGialle(final int color, final Tavoliere t) {
+    for (int i = 0; i < Tavoliere.DIMENSION; i++) {
+      for (int j = 0; j < Tavoliere.DIMENSION; j++) {
+        if (t.getTavolo()[i][j].getPed() != null && t.getTavolo()[i][j].getPed().getValoreP()
+            .equals(new String(Character.toChars(color)))) {
+          for (int k = i - 1; k <= i + 1; k++) {
+            for (int l = j - 1; l <= j + 1; l++) {
+              if (k >= 0 && k < Tavoliere.DIMENSION && l >= 0 && l < Tavoliere.DIMENSION) {
+                if (!t.getTavolo()[k][l].getStato()) {
+                  t.getTavolo()[k][l].setStato(true);
+                  t.getTavolo()[k][l].setSfondo(new String(Character.toChars(Unicode.GIALLO)));
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  /**
+   * Metodo che controlla le cella a distanza2 e le trasforma in ARANCIONE o ROSA secondo i criteri
+   * del gioco.
+   * @param color colore del giocatore chiamante.
+   * @param t tavolo.
+   */
+  public final void mosseDistanza(final int color, final Tavoliere t) {
+    for (int i = 0; i < Tavoliere.DIMENSION; i++) {
+      for (int j = 0; j < Tavoliere.DIMENSION; j++) {
+        if (t.getTavolo()[i][j].getPed() != null && t.getTavolo()[i][j].getPed().getValoreP()
+            .equals(new String(Character.toChars(color)))) {
+          for (int k = i - 2; k <= i + 2; k++) {
+            for (int l = j - 2; l <= j + 2; l++) {
+              if ((k >= 0 && k < Tavoliere.DIMENSION && l >= 0 && l < Tavoliere.DIMENSION)
+                  && !tavolo.isAdiacente(i, j, k, l)) {
+                if (!t.getTavolo()[k][l].getStato()) {
+                  t.getTavolo()[k][l].setStato(true);
+                  t.getTavolo()[k][l].setSfondo(new String(Character.toChars(Unicode.ARANCIONE)));
+                } else if (t.getTavolo()[k][l].getSfondo()
+                    .equals(new String(Character.toChars(Unicode.GIALLO)))) {
+                  t.getTavolo()[k][l].setSfondo(new String(Character.toChars(Unicode.ROSA)));
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
 }
