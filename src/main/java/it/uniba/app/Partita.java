@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package it.uniba.app;
 
 import java.util.Scanner;
@@ -10,12 +6,14 @@ import java.util.Scanner;
  * Classe di controllo Partita.
  * <<Controller>>
  */
+
 public class Partita {
     private Tavoliere tavolo;
     private Boolean turno;
+
    /**
-   * Costruttore vuoto della classe Partita.
-   * @param t
+   * Costruttore della classe Partita con un tavolo iniziale e il turno del giocatore BLU (true).
+   * @param t variabile che gestisce il turno.
    */
   public Partita(final Tavoliere t) {
       this.tavolo = t;
@@ -25,8 +23,8 @@ public class Partita {
   /**
    * Metodo che avvia una nuova partita, interpretando i comandi inseriti
    * dall'utente.
-     * @param s
-     * @param f
+     * @param s scanner del programma.
+     * @param f per richiamare le funzioni disponibili anche dal menù iniziale come help().
    */
   public void iniziapartita(final Scanner s, final Funzioni f) {
     String input;
@@ -42,7 +40,7 @@ public class Partita {
           flag = this.abbandona(this.turno, s);
           break;
         case "/esci":
-          System.out.println("Prima di uscire dal gioco, abbandona la partita con /esci.");
+          System.out.println("Prima di uscire dal gioco, abbandona la partita con /abbandona.");
           break;
         case "/gioca":
           System.out.println("Sei già in partita.");
@@ -65,8 +63,8 @@ public class Partita {
 
   /**
    * Procedura che consente di abbandonare la partita.
-   * @param quitter
-   * @param scanner
+   * @param quitter giocatore in procinto di abbandono.
+   * @param scanner scanner del programma.
    */
   public final Boolean abbandona(final boolean quitter, final Scanner scanner) {
     System.out.println("Inserire conferma di abbandono? ");
@@ -90,7 +88,7 @@ public class Partita {
 
   /**
    * Funzione che ritorna il numero di pedine di chi sta abbandonando la partita.
-   * @return
+   * @return int numero di pedine vinte.
    */
   public final int contaPedine() {
     int contBlu = 0;
@@ -118,7 +116,7 @@ public class Partita {
   /**
    * Funzione che stampa il tavolo con le mosse possibili del giocatore
    * chiamante.
-   * @param b
+   * @param b giocatore chiamante.
    */
   public void qualimosse(final Boolean b) {
     int colorep;
