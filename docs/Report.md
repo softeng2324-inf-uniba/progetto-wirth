@@ -9,7 +9,7 @@ L'implementazione verrà realizzata interamente in linguaggio Java, utilizzando 
 
 Di seguito il modello realizzato attraverso diagrammi UML per rappresentare il dominio di ATAXX.
 
-![modello di dominio](./img/modello_dominio.PNG)
+![modello di dominio](./img/modello_dominio.png)
 
 ## 3 - REQUISITI SPECIFICI
  
@@ -21,7 +21,7 @@ Di seguito il modello realizzato attraverso diagrammi UML per rappresentare il d
 #### **Interfaccia di gioco**
 - All'inizio di ogni partita, l'utente visualizzerà la griglia di gioco 7x7 con le pedine in posizione iniziale in formato **UNICODE**, come visualizzato in figura.
 - 
-![tavoliere con pedine](./img/tavoliere_pedine.PNG)
+![tavoliere con pedine](./img/tavoliere_pedine.png)
  
 - Attraverso il comando **/vuoto**, sarà possibile visualizzare il tavoliere 7x7 vuoto, con righe numerate e colonne in ordine alfabetico.
 
@@ -35,7 +35,7 @@ Di seguito il modello realizzato attraverso diagrammi UML per rappresentare il d
 > - In arancione quelle raggiungibili con mosse che consentono un salto.
 >-  In rosa quelle che sono raggiungibili con mosse di tipo a) o b).
 
-![tavoliere con mosse](./img/tavoliere_mosse.PNG)
+![tavoliere con mosse](./img/tavoliere_mosse.png)
 
 #### **Fine del gioco**
 - Il programma effettua l'abbandono della partita se l'utente dopo aver digitato il comando **/abbandona** conferma la sua scelta. Il Sistema comunicherà la vittoria dell'altro giocatore con il numero di pedine a sua disposizione.
@@ -89,7 +89,7 @@ dove **base** verrà sostituito con il nome del gruppo, ossia **Wirth**.
 
 La scacchiera viene inizializzata con quattro pedine posizionate agli angoli, due di ogni colore, con pedine dello stesso colore sulla stessa diagonale.
 
-![tavoliere con pedine](./img/tavoliere_pedine.PNG)
+![tavoliere con pedine](./img/tavoliere_pedine.png)
 
 #### Turno di Gioco
 
@@ -120,4 +120,4 @@ I comandi utili allo svolgimento della partita, oltre che quelli che permettono 
 Dopo il meeting retrospettivo effettuato al termine dello Sprint 0 sono emersi aspetti positivi che hanno rafforzato la cooperazione e l'efficienza nel lavoro all'interno del gruppo. Sono stati anche forniti alcuni e preziosi consigli da applicare nell'immediato per rendere il lavoro più gratificante e giusto per tutti i membri.
 Un sunto del risultato dello Sprint 0 è visibile nella lavagna strutturata allegata di seguito. 
 
-![Lavagna analisi retrospettiva](./img/analisi_retrospettiva.PNG)
+![Lavagna analisi retrospettiva](./img/analisi_retrospettiva.png)
