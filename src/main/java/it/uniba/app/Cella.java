@@ -16,6 +16,7 @@ public class Cella {
     public Cella(final int valore) {
         this.ped = new Pedina(valore);
         this.stato = true;
+        this.sfondo = "";
     }
 
     /**
@@ -24,6 +25,7 @@ public class Cella {
     public Cella() {
         // istanziazione con carattere vuoto unicode
         this.stato = false;
+        this.sfondo = "";
     }
 
     /**
