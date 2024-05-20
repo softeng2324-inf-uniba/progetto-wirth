@@ -4,7 +4,8 @@ import java.util.Scanner;
 
 /**
  * Funzioni Class.
- * <<Boundary>> */
+ * <<Boundary>>
+ */
 public class Funzioni {
     /**
      * Costruttore per Funzioni.
@@ -27,15 +28,14 @@ public class Funzioni {
                 System.out.println("Inserire comando (preceduto da /)");
                 if (scanner.hasNextLine()) {
                     do {
-                    input = scanner.nextLine(); // Inserisce l'input dell'utente nella stringa
+                        input = scanner.nextLine(); // Inserisce l'input dell'utente nella stringa
                     } while (input == null);
                     switch (input.toLowerCase()) { // Converte l'input in minuscolo.
                         case "/help":
                             help();
                             break;
                         case "/esci":
-                            chiusuragioco();
-                            flag = false;
+                            chiusuragioco(scanner);
                             break;
                         case "/gioca":
                             gioca(scanner);
@@ -53,7 +53,7 @@ public class Funzioni {
                             System.out.println("Prima digita /gioca per avviare una nuova partita");
                             break;
                         default:
-                            System.out.println("Prima digita /gioca per avviare una nuova partita");
+                            System.out.println("Errore. Digita /help per visualizzare l'elenco dei comandi ammessi.");
                     }
                 } else {
                     // Gestisci la condizione in cui non ci sono più linee di input
@@ -86,22 +86,26 @@ public class Funzioni {
      * La funzione ha il compito di chiudere il gioco in maniera corretta.
      * Viene eseguito dopo aver digitato /esci.
      */
-    public static void chiusuragioco() {
-        Scanner scanner = new Scanner(System.in, "UTF-8");
+    public static void chiusuragioco(final Scanner scanner) {
+        Boolean flag = true;
         System.out.println("Sei sicuro di voler uscire dal gioco?(si/no)");
-        String input = scanner.nextLine();
-    do {
-        if (input.equalsIgnoreCase("si")) {
-        System.out.println("Stai uscendo dal gioco in maniera corretta.");
-        System.exit(0);
-        } else if (input.equalsIgnoreCase("no")) {
-        System.out.println("Sei ancora in partita");
-        }
-        } while (!input.equalsIgnoreCase("no"));
-    scanner.close();
-  }
+        do {
+            String input = scanner.nextLine();
+            if (!input.equalsIgnoreCase("si") && !input.equalsIgnoreCase("no")) {
+                System.out.println("inserisci una conferma (si/no)");
+            }
+            if (input.equalsIgnoreCase("si")) {
+                System.out.println("Stai uscendo dal gioco in maniera corretta.");
+                scanner.close();
+                System.exit(0);
+            } else if (input.equalsIgnoreCase("no")) {
+                System.out.println("Sei ancora in gioco");
+                flag = false;
+            }
+        } while (flag);
+    }
 
-  /**
+    /**
      * Metodo che inizia una nuova partita.
      * @param s Scanner per leggere l'input dell'utente
      */
