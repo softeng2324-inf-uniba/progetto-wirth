@@ -11,7 +11,7 @@ public class Cella {
 
     /**
      * Costruttore di cella con parametro.
-     * @param valore
+     * @param valore colore col quale verrà istanziata la pedina all'interno della cella.
      */
     public Cella(final int valore) {
         this.ped = new Pedina(valore);
@@ -30,7 +30,7 @@ public class Cella {
 
     /**
      * funzione get che restituisce la pedina.
-     * @return
+     * @return Pedina all'interno della cella.
      */
     public Pedina getPed() {
         return new Pedina(this.ped.getColore());
@@ -38,7 +38,7 @@ public class Cella {
 
     /**
      * funzione get che restituisce lo sfondo.
-     * @return
+     * @return sfondo all'interno della cella.
      */
     public String getSfondo() {
         return this.sfondo;
@@ -46,7 +46,7 @@ public class Cella {
 
     /**
      * funzione get che restituisce lo stato.
-     * @return
+     * @return stato in booleano "pieno/vuoto" della cella.
      */
     public Boolean getStato() {
         return this.stato;
@@ -54,7 +54,6 @@ public class Cella {
 
     /**
      * funzione set che imposta la pedina.
-     * @return
      */
     public void setPed(final Pedina p) {
         this.ped = new Pedina(p.getColore());
@@ -63,7 +62,6 @@ public class Cella {
 
     /**
      * funzione set che imposta lo sfondo.
-     * @return
      */
     public void setSfondo(final String sf) {
         this.sfondo = sf;
@@ -71,7 +69,6 @@ public class Cella {
 
     /**
      * funzione set che imposta lo stato.
-     * @return
      */
     public void setStato(final Boolean s) {
         this.stato = s;

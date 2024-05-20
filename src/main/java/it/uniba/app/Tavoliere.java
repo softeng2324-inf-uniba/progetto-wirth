@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package it.uniba.app;
 
 /**
@@ -11,7 +7,7 @@ package it.uniba.app;
 public class Tavoliere {
     private Cella[][] tavolo;
     /**
-     * Constant.
+     * Cosatante dimensione del tavolo.
      */
     public static final int DIMENSION = 7;
 
@@ -35,7 +31,7 @@ public class Tavoliere {
 
     /**
    * Costruttore di copia di Tavoliere.
-   * @param t
+   * @param t tavoliere da copiare.
    */
     public Tavoliere(final Tavoliere t) {
         this.tavolo = new Cella[DIMENSION][DIMENSION];
@@ -53,13 +49,14 @@ public class Tavoliere {
         }
     }
     /**
-     *  Metodo implementato per eseguire la stampa del tavolo.
+     * Metodo implementato per eseguire la stampa del tavolo.
+     * @param b booleano che condiziona la stampa vuota da quella normale.
      */
     public final void stampa(final boolean b) {
         System.out.print("     ");
         for (int i = 0; i < DIMENSION; i++) {
             char lettera = (char) ('A' + i);
-            System.out.print(lettera + "\t");
+            System.out.print(lettera + "   ");
         }
         System.out.println();
         // Stampare la matrice con numeri di righe e colonne
@@ -98,7 +95,7 @@ public class Tavoliere {
         System.out.print("     ");
         for (int t = 0; t < DIMENSION; t++) {
             char lettera = (char) ('A' + t);
-            System.out.print(lettera + "\t");
+            System.out.print(lettera + "   ");
         }
         System.out.println();
     }
@@ -113,7 +110,7 @@ public class Tavoliere {
      * @param j colonne cella1.
      * @param k righe cella2.
      * @param l colonne cella2.
-     * @return
+     * @return true se la cella kl è adiacente alla cella ij.
      */
     public final boolean isAdiacente(final int i, final int j, final int k, final int l) {
         Boolean b = false;

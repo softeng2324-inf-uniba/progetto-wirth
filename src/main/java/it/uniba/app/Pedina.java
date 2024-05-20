@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package it.uniba.app;
 
 /**
@@ -13,7 +9,7 @@ public class Pedina {
 
     /**
      * Costruttore di pedina.
-     * @param c
+     * @param c colore della pedina.
      */
     public Pedina(final int c) {
       this.colore = c;
@@ -21,7 +17,7 @@ public class Pedina {
 
     /**
      * Funzione get che ritorna il codice unicode delle pedine.
-     * @return
+     * @return colore della pedina in stringa.
      */
     public String getValoreP() {
       return new String(Character.toChars(this.colore));
@@ -29,7 +25,7 @@ public class Pedina {
 
     /**
      * Funzione set che imposta il colore della pedina.
-     * @param c
+     * @param c codice UNICODE colore della pedina.
      */
     public void setColore(final int c) {
       this.colore = c;
@@ -37,7 +33,7 @@ public class Pedina {
 
   /**
    * Funzione get che ritorna l'unicode della pedina.
-   * @return
+   * @return valore int unicode della pedina.
    */
   public int getColore() {
     return this.colore;

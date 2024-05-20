@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package it.uniba.app;
 
 import java.util.Scanner;
@@ -28,9 +24,9 @@ public class Funzioni {
         Boolean flag = true;
         try {
             do {
+                System.out.println("Inserire comando (preceduto da /)");
                 if (scanner.hasNextLine()) {
                     do {
-                    System.out.println("Inserire comando (preceduto da /)");
                     input = scanner.nextLine(); // Inserisce l'input dell'utente nella stringa
                     } while (input == null);
                     switch (input.toLowerCase()) { // Converte l'input in minuscolo.
@@ -72,8 +68,9 @@ public class Funzioni {
             scanner.close(); // Assicurati di chiudere lo scanner nel blocco finally
         }
     }
+
     /**
-     * Lista dei comandi per l'utente.
+     * Lista comandi eseguibili dall'utente.
      */
     public void help() {
         System.out.println("Ecco la lista dei comandi disponibili.");
