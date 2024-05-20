@@ -25,17 +25,21 @@ public class Funzioni {
         Tavoliere tavolo = new Tavoliere();
         Scanner scanner = new Scanner(System.in, "UTF-8");
         String input = null;
-
+        Boolean flag = true;
         try {
             do {
                 if (scanner.hasNextLine()) {
+                    do {
+                    System.out.println("Inserire comando (preceduto da /)");
                     input = scanner.nextLine(); // Inserisce l'input dell'utente nella stringa
+                    } while (input == null);
                     switch (input.toLowerCase()) { // Converte l'input in minuscolo.
                         case "/help":
                             help();
                             break;
                         case "/esci":
                             chiusuragioco();
+                            flag = false;
                             break;
                         case "/gioca":
                             gioca(scanner);
@@ -60,7 +64,7 @@ public class Funzioni {
                     System.out.println("Nessuna linea trovata. Uscita dal programma.");
                     break;
                 }
-            } while (input == null || !input.equalsIgnoreCase("/esci"));
+            } while (flag);
             // Confronta l'input con "esci" senza contare maiuscole.
         } catch (Exception e) {
             e.printStackTrace(); // Stampa l'eccezione per il debug
