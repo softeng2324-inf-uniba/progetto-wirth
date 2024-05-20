@@ -34,4 +34,12 @@ public class Pedina {
     public void setColore(final int c) {
       this.colore = c;
   }
+
+  /**
+   * Funzione get che ritorna l'unicode della pedina.
+   * @return
+   */
+  public int getColore() {
+    return this.colore;
+  }
 }

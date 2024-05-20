@@ -33,7 +33,7 @@ public class Cella {
      * @return
      */
     public Pedina getPed() {
-        return this.ped;
+        return new Pedina(this.ped.getColore());
     }
 
     /**
@@ -57,7 +57,7 @@ public class Cella {
      * @return
      */
     public void setPed(final Pedina p) {
-        this.ped = p;
+        this.ped = new Pedina(p.getColore());
         this.stato = true;
     }
 

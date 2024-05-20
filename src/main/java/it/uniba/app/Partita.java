@@ -30,7 +30,7 @@ public class Partita {
    */
   public void iniziapartita(final Scanner s, final Funzioni f) {
     String input;
-    boolean bool = true;
+    boolean flag = true;
     do {
       input = s.nextLine(); // Inserisce l'input dell'utente nella stringa
 
@@ -39,8 +39,7 @@ public class Partita {
           f.help();
           break;
         case "/abbandona":
-          this.abbandona(this.turno, s);
-          bool = false;
+          flag = this.abbandona(this.turno, s);
           break;
         case "/esci":
           System.out.println("Prima di uscire dal gioco, abbandona la partita con /esci.");
@@ -61,7 +60,7 @@ public class Partita {
           System.out.println("Comando non riconosciuto. Digita /help per visualizzare l'elenco dei comandi.");
       }
 
-    } while (bool);
+    } while (flag);
   }
 
   /**
@@ -69,7 +68,7 @@ public class Partita {
    * @param quitter
    * @param scanner
    */
-  public final void abbandona(final boolean quitter, final Scanner scanner) {
+  public final Boolean abbandona(final boolean quitter, final Scanner scanner) {
     System.out.println("Inserire conferma di abbandono? ");
     String input = scanner.nextLine();
     if (input.equals("si")) {
@@ -82,8 +81,10 @@ public class Partita {
         vincitore = "Rosso";
       }
       System.out.println("Il giocatore " + vincitore + " ha vinto con " + pedinevincitore + " pedine");
+      return false;
     } else {
       System.out.println("Conferma rifiutata ritorno alla partita ");
+      return true;
     }
   }
 
