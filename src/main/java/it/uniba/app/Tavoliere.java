@@ -59,7 +59,7 @@ public class Tavoliere {
         System.out.print("     ");
         for (int i = 0; i < DIMENSION; i++) {
             char lettera = (char) ('A' + i);
-            System.out.print("" + lettera + "\t ");
+            System.out.print(lettera + "\t");
         }
         System.out.println();
         // Stampare la matrice con numeri di righe e colonne
@@ -68,8 +68,15 @@ public class Tavoliere {
             for (int j = 0; j < DIMENSION; j++) {
                 if (b) {
                     if (this.tavolo[i][j].getStato()) {
-                        System.out.print((tavolo[i][j].getPed().getValoreP()));
-                        System.out.print(" |");
+                        if (this.tavolo[i][j].getSfondo().equals("")) {
+                            //stampa le pedine in assenza di sfondo.
+                            System.out.print((tavolo[i][j].getPed().getValoreP()));
+                            System.out.print(" |");
+                        } else {
+                            //stampa dello sfondo (mossa disponibile).
+                            System.out.print((tavolo[i][j].getSfondo()));
+                            System.out.print(" |");
+                        }
                     } else {
                         // Stampa delle caselle vuote
                         System.out.print("   |");
@@ -88,10 +95,10 @@ public class Tavoliere {
             }
             System.out.println(); // Vai alla riga successiva
         }
-        System.out.print("    ");
+        System.out.print("     ");
         for (int t = 0; t < DIMENSION; t++) {
             char lettera = (char) ('A' + t);
-            System.out.print(" " + lettera + "\t ");
+            System.out.print(lettera + "\t");
         }
         System.out.println();
     }
