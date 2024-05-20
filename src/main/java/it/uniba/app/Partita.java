@@ -68,22 +68,27 @@ public class Partita {
    */
   public final Boolean abbandona(final boolean quitter, final Scanner scanner) {
     System.out.println("Inserire conferma di abbandono? ");
-    String input = scanner.nextLine();
-    if (input.equals("si")) {
-      System.out.println("Abbandono effettuato");
-      int pedinevincitore = contaPedine();
-      String vincitore;
-      if (!this.turno) {
-        vincitore = "Blu";
-      } else {
-        vincitore = "Rosso";
+    do {
+      String input = scanner.nextLine();
+      if (!input.equalsIgnoreCase("si") && !input.equalsIgnoreCase("no")) {
+        System.out.println("inserisci una conferma (si/no)");
       }
-      System.out.println("Il giocatore " + vincitore + " ha vinto con " + pedinevincitore + " pedine");
-      return false;
-    } else {
-      System.out.println("Conferma rifiutata ritorno alla partita ");
-      return true;
-    }
+      if (input.equalsIgnoreCase("si")) {
+        System.out.println("Abbandono effettuato");
+        int pedinevincitore = contaPedine();
+        String vincitore;
+        if (!this.turno) {
+          vincitore = "Blu";
+        } else {
+          vincitore = "Rosso";
+        }
+        System.out.println("Il giocatore " + vincitore + " ha vinto con " + pedinevincitore + " pedine");
+        return false;
+      } else if (input.equalsIgnoreCase("no")) {
+        System.out.println("Conferma rifiutata ritorno alla partita ");
+        return true;
+      }
+    } while (true);
   }
 
   /**
