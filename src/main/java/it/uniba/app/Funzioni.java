@@ -53,7 +53,7 @@ public class Funzioni {
                             System.out.println("Prima digita /gioca per avviare una nuova partita");
                             break;
                         default:
-                            System.out.println("Comando non riconosciuto. Digita /help per visualizzare l'elenco dei comandi.");
+                            System.out.println("Errore. Digita /help per visualizzare l'elenco dei comandi ammessi.");
                     }
                 } else {
                     // Gestisci la condizione in cui non ci sono più linee di input
@@ -91,7 +91,7 @@ public class Funzioni {
         System.out.println("Sei sicuro di voler uscire dal gioco?(si/no)");
         do {
             String input = scanner.nextLine();
-            if(!input.equalsIgnoreCase("si") && !input.equalsIgnoreCase("no")){
+            if (!input.equalsIgnoreCase("si") && !input.equalsIgnoreCase("no")) {
                 System.out.println("inserisci una conferma (si/no)");
             }
             if (input.equalsIgnoreCase("si")) {
@@ -107,7 +107,6 @@ public class Funzioni {
 
     /**
      * Metodo che inizia una nuova partita.
-     * 
      * @param s Scanner per leggere l'input dell'utente
      */
     public void gioca(final Scanner s) {
