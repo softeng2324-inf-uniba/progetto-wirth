@@ -33,7 +33,11 @@ public class Cella {
      * @return Pedina all'interno della cella.
      */
     public Pedina getPed() {
+        if (this.ped != null) {
         return new Pedina(this.ped.getColore());
+        } else {
+            return null;
+        }
     }
 
     /**
