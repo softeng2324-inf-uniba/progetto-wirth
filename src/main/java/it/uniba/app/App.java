@@ -18,10 +18,12 @@ public final class App {
     public static void main(final String[] args) {
         Funzioni f = new Funzioni();
         System.out.println("Benvenuto in ATAXX!");
-        if (args[0].equals("--help") || args[0].equals("-h")) {
-            f.help();
-        } else {
-            System.out.println("Digita /help per visualizzare i comandi.");
+        if (args.length != 0) {
+            if (args[0].equals("--help") || args[0].equals("-h")) {
+                f.help();
+            } else {
+                System.out.println("Digita /help per visualizzare i comandi.");
+            }
         }
         f.menu();
     }
