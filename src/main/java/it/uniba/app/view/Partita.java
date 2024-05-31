@@ -51,6 +51,9 @@ public class Partita {
         case "/qualimosse":
           fp.qualimosse();
           break;
+        case "/tempo":
+          fp.tempo();
+          break;
         default:
           System.out.println("Comando non riconosciuto. Digita /help per visualizzare l'elenco dei comandi.");
       }
