@@ -3,6 +3,7 @@ package it.uniba.app.presenter;
 import java.util.Scanner;
 
 import it.uniba.app.model.Tavoliere;
+import it.uniba.app.model.Timer;
 import it.uniba.app.model.Unicode;
 import it.uniba.app.view.Partita;
 
@@ -13,7 +14,8 @@ import it.uniba.app.view.Partita;
 public class FunzioniPartita {
     private Tavoliere tavolo;
     private Boolean turno;
-
+    private Timer timer;
+    private Thread timerTH;
     /**
      * Costruttore di funzioni partita.
      * @param t tavolo
@@ -21,6 +23,9 @@ public class FunzioniPartita {
     public FunzioniPartita(final Tavoliere t) {
         this.tavolo = new Tavoliere(t);
         this.turno = true;
+        this.timer = new Timer();
+        this.timerTH = new Thread(this.timer);
+        timerTH.start();
     }
 
     /**
@@ -28,8 +33,9 @@ public class FunzioniPartita {
      * @param f
      */
     public void iniziapartita(final Scanner scanner, final FunzioniHome f) {
-        Partita p = new Partita();
-        p.menupartita(scanner, f, this);
+      Partita p = new Partita();
+      p.menupartita(scanner, f, this);
+      timerTH.interrupt();
     }
 
     /**
@@ -167,5 +173,13 @@ public class FunzioniPartita {
         }
       }
     }
+  }
+
+
+  /**
+   * Metodo di stampa del tempo trascorso.
+   */
+  public void tempo() {
+    this.timer.stampaTimer();
   }
 }
