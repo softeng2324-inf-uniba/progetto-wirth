@@ -1,0 +1,61 @@
+package it.uniba.app.view;
+
+import java.util.Scanner;
+import it.uniba.app.presenter.FunzioniHome;
+import it.uniba.app.presenter.FunzioniPartita;
+
+/**
+ * Classe di Partita.
+ * <<Boundary>>
+ */
+
+public class Partita {
+
+   /**
+   * Costruttore della classe Partita con un tavolo iniziale e il turno del giocatore BLU (true).
+   */
+  public Partita() {
+  }
+
+  /**
+   * Metodo che avvia una nuova partita, interpretando i comandi inseriti
+   * dall'utente.
+     * @param s scanner del programma.
+     * @param f per richiamare le funzioni disponibili anche dal menù iniziale come help().
+   */
+  public void menupartita(final Scanner s, final FunzioniHome f, final FunzioniPartita fp) {
+    String input;
+    boolean flag = true;
+    do {
+      input = s.nextLine(); // Inserisce l'input dell'utente nella stringa
+
+      switch (input.toLowerCase()) { // Converte l'input in minuscolo.
+        case "/help":
+          f.help();
+          break;
+        case "/abbandona":
+          flag = fp.abbandona(s);
+          break;
+        case "/esci":
+          System.out.println("Prima di uscire dal gioco, abbandona la partita con /abbandona.");
+          break;
+        case "/gioca":
+          System.out.println("Sei già in partita.");
+          break;
+        case "/vuoto":
+          fp.getTavolo().stampa(false);
+          break;
+        case "/tavoliere":
+          fp.getTavolo().stampa(true);
+          break;
+        case "/qualimosse":
+          fp.qualimosse();
+          break;
+        default:
+          System.out.println("Comando non riconosciuto. Digita /help per visualizzare l'elenco dei comandi.");
+      }
+
+    } while (flag);
+  }
+
+}

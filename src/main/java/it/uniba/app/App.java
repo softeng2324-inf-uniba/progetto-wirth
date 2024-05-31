@@ -1,4 +1,9 @@
 package it.uniba.app;
+
+import java.util.Scanner;
+
+import it.uniba.app.presenter.FunzioniHome;
+
 /**
  * Main class of the application.
  */
@@ -16,7 +21,8 @@ public final class App {
      * @param args command line arguments
      */
     public static void main(final String[] args) {
-        Funzioni f = new Funzioni();
+        Scanner scanner = new Scanner(System.in, "UTF-8");
+        FunzioniHome f = new FunzioniHome();
         System.out.println("Benvenuto in ATAXX!");
         if (args.length != 0) {
             if (args[0].equals("--help") || args[0].equals("-h")) {
@@ -25,6 +31,6 @@ public final class App {
                 System.out.println("Digita /help per visualizzare i comandi.");
             }
         }
-        f.menu();
+        f.start(scanner);
     }
 }

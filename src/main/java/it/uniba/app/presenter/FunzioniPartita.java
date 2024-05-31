@@ -1,72 +1,49 @@
-package it.uniba.app;
+package it.uniba.app.presenter;
 
 import java.util.Scanner;
 
+import it.uniba.app.model.Tavoliere;
+import it.uniba.app.model.Unicode;
+import it.uniba.app.view.Partita;
+
 /**
- * Classe di controllo Partita.
+ * Funzioni Class.
  * <<Controller>>
  */
-
-public class Partita {
+public class FunzioniPartita {
     private Tavoliere tavolo;
     private Boolean turno;
 
-   /**
-   * Costruttore della classe Partita con un tavolo iniziale e il turno del giocatore BLU (true).
-   * @param t variabile che gestisce il turno.
-   */
-  public Partita(final Tavoliere t) {
-      this.tavolo = t;
-      this.turno = true;
-  }
+    /**
+     * Costruttore di funzioni partita.
+     * @param t tavolo
+     */
+    public FunzioniPartita(final Tavoliere t) {
+        this.tavolo = new Tavoliere(t);
+        this.turno = true;
+    }
 
-  /**
-   * Metodo che avvia una nuova partita, interpretando i comandi inseriti
-   * dall'utente.
-     * @param s scanner del programma.
-     * @param f per richiamare le funzioni disponibili anche dal menù iniziale come help().
-   */
-  public void iniziapartita(final Scanner s, final Funzioni f) {
-    String input;
-    boolean flag = true;
-    do {
-      input = s.nextLine(); // Inserisce l'input dell'utente nella stringa
+    /**
+     * @param scanner
+     * @param f
+     */
+    public void iniziapartita(final Scanner scanner, final FunzioniHome f) {
+        Partita p = new Partita();
+        p.menupartita(scanner, f, this);
+    }
 
-      switch (input.toLowerCase()) { // Converte l'input in minuscolo.
-        case "/help":
-          f.help();
-          break;
-        case "/abbandona":
-          flag = this.abbandona(this.turno, s);
-          break;
-        case "/esci":
-          System.out.println("Prima di uscire dal gioco, abbandona la partita con /abbandona.");
-          break;
-        case "/gioca":
-          System.out.println("Sei già in partita.");
-          break;
-        case "/vuoto":
-          this.tavolo.stampa(false);
-          break;
-        case "/tavoliere":
-          this.tavolo.stampa(true);
-          break;
-        case "/qualimosse":
-          qualimosse(true);
-          break;
-        default:
-          System.out.println("Comando non riconosciuto. Digita /help per visualizzare l'elenco dei comandi.");
-      }
+    /**
+     * @return
+     */
+    public Tavoliere getTavolo() {
+        return this.tavolo;
+    }
 
-    } while (flag);
-  }
-
-  /**
+    /**
    * Procedura che consente di abbandonare la partita.
-   * @param quitter giocatore in procinto di abbandono.
    * @param scanner scanner del programma.
    */
-  public final Boolean abbandona(final boolean quitter, final Scanner scanner) {
+  public final Boolean abbandona(final Scanner scanner) {
     System.out.println("Inserire conferma di abbandono? ");
     do {
       String input = scanner.nextLine();
@@ -121,11 +98,10 @@ public class Partita {
   /**
    * Funzione che stampa il tavolo con le mosse possibili del giocatore
    * chiamante.
-   * @param b giocatore chiamante.
    */
-  public void qualimosse(final Boolean b) {
+  public void qualimosse() {
     int colorep;
-    if (b) {
+    if (this.turno) {
       colorep = Unicode.BLU;
     } else {
       colorep = Unicode.RED;
@@ -192,5 +168,4 @@ public class Partita {
       }
     }
   }
-
 }
