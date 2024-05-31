@@ -1,4 +1,4 @@
-package it.uniba.app;
+package it.uniba.app.model;
 
 /**
  * Cella Class.
