@@ -1,5 +1,7 @@
 package it.uniba.app.presenter;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 
 import it.uniba.app.model.Tavoliere;
@@ -17,6 +19,7 @@ public class FunzioniPartita {
     private Boolean turno;
     private Timer timer;
     private Thread timerTH;
+    private List<Mossa> listaMosse = new ArrayList<>();
     /**
      * Costruttore di funzioni partita.
      * @param t tavolo
@@ -192,8 +195,37 @@ public class FunzioniPartita {
     if (input.matches("[A-Ga-g]+[1-7]-[A-Ga-g]+[1-7]")) {
       Mossa m = new Mossa(true);
       m.tokenGen(input);
+      if (isAvailable(m.getGiocatore(), m.getStart(), m.getFinish())) {
+        System.out.println("Mossa concessa.");
+      }
       return true;
     } else {
+      return false;
+    }
+  }
+
+
+
+  /**
+   * @param t
+   * @param s
+   * @param f
+   * @return
+   */
+  public Boolean isAvailable(final Boolean t, final int[] s, final int[] f) {
+    int color;
+    if (t) {
+      color = Unicode.BLU;
+    } else {
+      color = Unicode.RED;
+    }
+    if (this.tavolo.getTavolo()[s[0]][s[1]].getPed() != null
+    && this.tavolo.getTavolo()[s[0]][s[1]].getPed().getValoreP().equals(new String(Character.toChars(color)))) {
+      System.out.println("HAI SELEZIONATO UNA TUA PEDINA");
+
+      return true;
+    } else {
+      System.out.println("Non hai selezionato una tua pedina");
       return false;
     }
   }
