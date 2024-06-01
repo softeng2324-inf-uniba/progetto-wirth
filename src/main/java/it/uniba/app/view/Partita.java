@@ -28,36 +28,38 @@ public class Partita {
     boolean flag = true;
     do {
       input = s.nextLine(); // Inserisce l'input dell'utente nella stringa
-
-      switch (input.toLowerCase()) { // Converte l'input in minuscolo.
-        case "/help":
-          f.help();
-          break;
-        case "/abbandona":
-          flag = fp.abbandona(s);
-          break;
-        case "/esci":
-          System.out.println("Prima di uscire dal gioco, abbandona la partita con /abbandona.");
-          break;
-        case "/gioca":
-          System.out.println("Sei già in partita.");
-          break;
-        case "/vuoto":
-          fp.getTavolo().stampa(false);
-          break;
-        case "/tavoliere":
-          fp.getTavolo().stampa(true);
-          break;
-        case "/qualimosse":
-          fp.qualimosse();
-          break;
-        case "/tempo":
-          fp.tempo();
-          break;
-        default:
-          System.out.println("Comando non riconosciuto. Digita /help per visualizzare l'elenco dei comandi.");
+      if (fp.isMossa(input)) {
+        System.out.println("MOSSA TROVATA.");
+      } else {
+        switch (input.toLowerCase()) { // Converte l'input in minuscolo.
+          case "/help":
+            f.help();
+            break;
+          case "/abbandona":
+            flag = fp.abbandona(s);
+            break;
+          case "/esci":
+            System.out.println("Prima di uscire dal gioco, abbandona la partita con /abbandona.");
+            break;
+          case "/gioca":
+            System.out.println("Sei già in partita.");
+            break;
+          case "/vuoto":
+            fp.getTavolo().stampa(false);
+            break;
+          case "/tavoliere":
+            fp.getTavolo().stampa(true);
+            break;
+          case "/qualimosse":
+            fp.qualimosse();
+            break;
+          case "/tempo":
+            fp.tempo();
+            break;
+          default:
+            System.out.println("Comando non riconosciuto. Digita /help per visualizzare l'elenco dei comandi.");
+        }
       }
-
     } while (flag);
   }
 

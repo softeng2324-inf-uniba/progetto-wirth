@@ -6,7 +6,7 @@ import it.uniba.app.model.Tavoliere;
 import it.uniba.app.view.Home;
 
 /**
- * Funzioni Class.
+ * FunzioniHome Class.
  * <<Controller>>
  */
 public class FunzioniHome {
