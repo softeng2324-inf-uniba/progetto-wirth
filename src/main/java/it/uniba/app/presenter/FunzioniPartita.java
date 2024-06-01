@@ -108,16 +108,9 @@ public class FunzioniPartita {
    * chiamante.
    */
   public void qualimosse() {
-    int colorep;
-    if (this.turno) {
-      colorep = Unicode.BLU;
-    } else {
-      colorep = Unicode.RED;
-    }
     Tavoliere t = new Tavoliere(this.tavolo);
-
-    mosseGialle(colorep, t);
-    mosseDistanza(colorep, t);
+    mosseGialle(getColoreGiocatore(this.turno), t);
+    mosseDistanza(getColoreGiocatore(this.turno), t);
     t.stampa(true);
   }
 
@@ -185,16 +178,50 @@ public class FunzioniPartita {
   }
 
   /**
-   * Metodo di controllo per l'input di una mossa.
+   * @param t
+   * @param s
+   * @param f
+   * @return
+   */
+  public Boolean isAvailable(final Boolean t, final int[] s, final int[] f) {
+    String c = new String(Character.toChars(getColoreGiocatore(t)));
+    if (this.tavolo.getTavolo()[s[0]][s[1]].getPed() != null
+    && this.tavolo.getTavolo()[s[0]][s[1]].getPed().getValoreP().equals(c)) {
+      for (int k = s[0] - 2; k <= s[0] + 2; k++) {
+        for (int l = s[1] - 2; l <= s[1] + 2; l++) {
+          if (k >= 0 && k < Tavoliere.DIMENSION && l >= 0 && l < Tavoliere.DIMENSION) {
+            if (k == f[0] && l == f[1]) {
+              if (!this.tavolo.getTavolo()[k][l].getStato()) {
+              return true;
+              } else {
+                System.out.println("CASELLA PIENA" + k + l);
+                return false;
+              }
+            }
+          }
+        }
+      }
+      System.out.println("Casella irraggiungibile");
+      return false;
+    } else {
+      System.out.println("Non hai selezionato una tua pedina");
+      return false;
+    }
+  }
+
+  /**
+   * Funzione che sceglie la mossa da effettuare.
    * @param input
    * @return
    */
-  public Boolean isMossa(final String input) {
-    if (input.matches("[A-Ga-g]+[1-7]-[A-Ga-g]+[1-7]")) {
-      Mossa m = new Mossa(true);
-      m.tokenGen(input);
-      if (isAvailable(m.getGiocatore(), m.getStart(), m.getFinish())) {
-        System.out.println("Mossa concessa.");
+  public Boolean effettuaMossa(final String input) {
+    Mossa m = new Mossa(true);
+    m.tokenGen(input);
+    if (isAvailable(m.getGiocatore(), m.getStart(), m.getFinish())) {
+      if (this.tavolo.isAdiacente(m.getStart()[0], m.getStart()[1], m.getFinish()[0], m.getFinish()[1])) {
+        clona(m.getGiocatore(), m.getFinish());
+      } else {
+        sposta(m.getGiocatore(), m.getStart(), m.getFinish());
       }
       return true;
     } else {
@@ -202,48 +229,40 @@ public class FunzioniPartita {
     }
   }
 
-
+  /**
+   * Metodo che effettua la mossa di clonazione.
+   * @param b
+   * @param f
+   */
+  public void clona(final Boolean b, final int[] f) {
+          Pedina ped = new Pedina(getColoreGiocatore(b));
+          this.tavolo.getTavolo()[f[0]][f[1]].setPed(ped);
+  }
 
   /**
-   * @param t
+   * Metodo che effettua la mossa di spostamento.
+   * @param b
    * @param s
    * @param f
+   */
+  public void sposta(final Boolean b, final int[] s, final int[] f) {
+          Pedina ped = new Pedina(getColoreGiocatore(b));
+          this.tavolo.getTavolo()[s[0]][s[1]].setPed(null);
+          this.tavolo.getTavolo()[f[0]][f[1]].setPed(ped);
+  }
+
+  /**
+   * Funzione che ritorna il carattere unicode del giocatore chiamante.
+   * @param b
    * @return
    */
-  public Boolean isAvailable(final Boolean t, final int[] s, final int[] f) {
+  public int getColoreGiocatore(final Boolean b) {
     int color;
-    if (t) {
-      color = Unicode.BLU;
+    if (b) {
+    color = Unicode.BLU;
     } else {
-      color = Unicode.RED;
+    color = Unicode.RED;
     }
-    if (this.tavolo.getTavolo()[s[0]][s[1]].getPed() != null
-    && this.tavolo.getTavolo()[s[0]][s[1]].getPed().getValoreP().equals(new String(Character.toChars(color)))) {
-      System.out.println("HAI SELEZIONATO UNA TUA PEDINA");
-      for (int k = s[0] - 2; k <= s[0] + 2; k++) {
-        for (int l = s[1] - 2; l <= s[1] + 2; l++) {
-          if (k >= 0 && k < Tavoliere.DIMENSION && l >= 0 && l < Tavoliere.DIMENSION) {
-            if (k == f[0] && l == f[1]) {
-              if (!this.tavolo.getTavolo()[k][l].getStato()) {
-                System.out.println("CASELLA VUOTA " + k + l);
-                if (this.tavolo.isAdiacente(s[0], s[1], f[0], f[1])) {
-                  Pedina nped = new Pedina(color);
-                  this.tavolo.getTavolo()[k][l].setPed(nped);
-                }
-              } else {
-                System.out.println("CASELLA PIENA" + k + l);
-              }
-              System.out.println("MOSSA POSSIBILE");
-            } else {
-              System.out.println("x");
-            }
-          }
-        }
-      }
-      return true;
-    } else {
-      System.out.println("Non hai selezionato una tua pedina");
-      return false;
-    }
+    return color;
   }
 }

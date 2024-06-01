@@ -60,8 +60,13 @@ public class Cella {
      * funzione set che imposta la pedina.
      */
     public void setPed(final Pedina p) {
+        if (p == null) {
+            this.ped = null;
+            this.stato = false;
+        } else {
         this.ped = new Pedina(p.getColore());
         this.stato = true;
+        }
     }
 
     /**
