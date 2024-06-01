@@ -28,8 +28,11 @@ public class Partita {
     boolean flag = true;
     do {
       input = s.nextLine(); // Inserisce l'input dell'utente nella stringa
-      if (fp.isMossa(input)) {
-        System.out.println("MOSSA TROVATA.");
+      if (input.matches("[A-Ga-g]+[1-7]-[A-Ga-g]+[1-7]")) {
+        System.out.println("MOSSA RILEVATA.");
+        if (fp.effettuaMossa(input)) {
+          fp.getTavolo().stampa(true);
+        }
       } else {
         switch (input.toLowerCase()) { // Converte l'input in minuscolo.
           case "/help":
