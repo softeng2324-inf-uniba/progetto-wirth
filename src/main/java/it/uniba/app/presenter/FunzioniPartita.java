@@ -7,6 +7,7 @@ import it.uniba.app.model.Timer;
 import it.uniba.app.model.Unicode;
 import it.uniba.app.view.Partita;
 import it.uniba.app.model.Mossa;
+import it.uniba.app.model.Pedina;
 
 /**
  * FunzioniPartita Class.
@@ -43,7 +44,7 @@ public class FunzioniPartita {
      * @return
      */
     public Tavoliere getTavolo() {
-        return this.tavolo;
+      return this.tavolo;
     }
 
     /**
@@ -219,7 +220,26 @@ public class FunzioniPartita {
     if (this.tavolo.getTavolo()[s[0]][s[1]].getPed() != null
     && this.tavolo.getTavolo()[s[0]][s[1]].getPed().getValoreP().equals(new String(Character.toChars(color)))) {
       System.out.println("HAI SELEZIONATO UNA TUA PEDINA");
-
+      for (int k = s[0] - 2; k <= s[0] + 2; k++) {
+        for (int l = s[1] - 2; l <= s[1] + 2; l++) {
+          if (k >= 0 && k < Tavoliere.DIMENSION && l >= 0 && l < Tavoliere.DIMENSION) {
+            if (k == f[0] && l == f[1]) {
+              if (!this.tavolo.getTavolo()[k][l].getStato()) {
+                System.out.println("CASELLA VUOTA " + k + l);
+                if (this.tavolo.isAdiacente(s[0], s[1], f[0], f[1])) {
+                  Pedina nped = new Pedina(color);
+                  this.tavolo.getTavolo()[k][l].setPed(nped);
+                }
+              } else {
+                System.out.println("CASELLA PIENA" + k + l);
+              }
+              System.out.println("MOSSA POSSIBILE");
+            } else {
+              System.out.println("x");
+            }
+          }
+        }
+      }
       return true;
     } else {
       System.out.println("Non hai selezionato una tua pedina");
