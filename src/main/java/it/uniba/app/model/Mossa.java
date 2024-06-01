@@ -18,19 +18,6 @@ public class Mossa {
         this.giocatore = g;
     }
 
-
-
-    /**
-     * @param s
-     * @param f
-     * @param g
-     */
-    public Mossa(final int[] s, final int[] f, final Boolean g) {
-        this.start = s;
-        this.finish = f;
-        this.giocatore = g;
-    }
-
     /**
      * @param input
      */

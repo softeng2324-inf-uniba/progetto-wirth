@@ -189,8 +189,7 @@ public class FunzioniPartita {
    * @return
    */
   public Boolean isMossa(final String input) {
-    String mossaregex = new String("[A-Ga-g]+[1-7]-[A-Ga-g]+[1-7]");
-    if (input.matches(mossaregex)) {
+    if (input.matches("[A-Ga-g]+[1-7]-[A-Ga-g]+[1-7]")) {
       Mossa m = new Mossa(true);
       m.tokenGen(input);
       return true;
