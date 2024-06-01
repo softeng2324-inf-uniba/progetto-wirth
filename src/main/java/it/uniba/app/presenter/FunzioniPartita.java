@@ -223,6 +223,7 @@ public class FunzioniPartita {
       } else {
         sposta(m.getGiocatore(), m.getStart(), m.getFinish());
       }
+      cattura(m.getGiocatore(), m.getFinish());
       return true;
     } else {
       return false;
@@ -264,5 +265,25 @@ public class FunzioniPartita {
     color = Unicode.RED;
     }
     return color;
+  }
+
+  /**
+   * Metodo di cattura pedine.
+   * @param b
+   * @param f
+   */
+  public void cattura(final Boolean b, final int[] f) {
+    String c = new String(Character.toChars(getColoreGiocatore(b)));
+    Pedina ped = new Pedina(getColoreGiocatore(b));
+    for (int k = f[0] - 1; k <= f[0] + 1; k++) {
+      for (int l = f[1] - 1; l <= f[1] + 1; l++) {
+        if (k >= 0 && k < Tavoliere.DIMENSION && l >= 0 && l < Tavoliere.DIMENSION) {
+          if (this.tavolo.getTavolo()[k][l].getPed() != null
+          && !this.tavolo.getTavolo()[k][l].getPed().getValoreP().equals(c)) {
+            this.tavolo.getTavolo()[k][l].setPed(ped);
+          }
+        }
+      }
+    }
   }
 }
