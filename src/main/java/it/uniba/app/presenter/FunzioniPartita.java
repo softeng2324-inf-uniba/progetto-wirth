@@ -215,7 +215,7 @@ public class FunzioniPartita {
    * @return
    */
   public Boolean effettuaMossa(final String input) {
-    Mossa m = new Mossa(true);
+    Mossa m = new Mossa(this.turno);
     m.tokenGen(input);
     if (isAvailable(m.getGiocatore(), m.getStart(), m.getFinish())) {
       if (this.tavolo.isAdiacente(m.getStart()[0], m.getStart()[1], m.getFinish()[0], m.getFinish()[1])) {
@@ -224,6 +224,7 @@ public class FunzioniPartita {
         sposta(m.getGiocatore(), m.getStart(), m.getFinish());
       }
       cattura(m.getGiocatore(), m.getFinish());
+      changeTurno(this.turno);
       return true;
     } else {
       return false;
@@ -285,5 +286,12 @@ public class FunzioniPartita {
         }
       }
     }
+  }
+
+  /**
+   * @param t
+   */
+  public void changeTurno(Boolean t) {
+    this.turno = !t;
   }
 }
