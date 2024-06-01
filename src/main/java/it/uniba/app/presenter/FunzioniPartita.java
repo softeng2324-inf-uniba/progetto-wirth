@@ -291,7 +291,7 @@ public class FunzioniPartita {
   /**
    * @param t
    */
-  public void changeTurno(Boolean t) {
+  public void changeTurno(final Boolean t) {
     this.turno = !t;
   }
 }
