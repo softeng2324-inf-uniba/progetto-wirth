@@ -1,5 +1,7 @@
 package it.uniba.app.model;
 
+import java.util.Arrays;
+
 /**
  * Mossa Class.
  * <<Entity>>
@@ -52,18 +54,22 @@ public class Mossa {
      * @return
      */
     public int[] getStart() {
-         int[] r = new int[2];
-         r = this.start;
-         return r;
+        if (this.start != null) {
+            return Arrays.copyOf(this.start, this.start.length);
+         } else {
+            return null;
+         }
     }
 
     /**
      * @return
      */
     public int[] getFinish() {
-        int[] r = new int[2];
-         r = this.finish;
-         return r;
+         if (this.finish != null) {
+            return Arrays.copyOf(this.finish, this.finish.length);
+         } else {
+            return null;
+         }
     }
 
     /**
