@@ -52,14 +52,18 @@ public class Mossa {
      * @return
      */
     public int[] getStart() {
-        return start;
+         int[] r = new int[2];
+         r = this.start;
+         return r;
     }
 
     /**
      * @return
      */
     public int[] getFinish() {
-        return finish;
+        int[] r = new int[2];
+         r = this.finish;
+         return r;
     }
 
     /**

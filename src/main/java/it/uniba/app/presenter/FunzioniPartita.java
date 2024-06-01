@@ -1,7 +1,5 @@
 package it.uniba.app.presenter;
 
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Scanner;
 
 import it.uniba.app.model.Tavoliere;
@@ -19,7 +17,6 @@ public class FunzioniPartita {
     private Boolean turno;
     private Timer timer;
     private Thread timerTH;
-    private List<Mossa> listaMosse = new ArrayList<>();
     /**
      * Costruttore di funzioni partita.
      * @param t tavolo
