@@ -1,0 +1,63 @@
+package it.uniba.app.model;
+
+/**
+ * Mossa Class.
+ * <<Entity>>
+ */
+public class Mossa {
+    private int[] start;
+    private int[] finish;
+    private Boolean giocatore;
+
+    /**
+     * @param g
+     */
+    public Mossa(final Boolean g) {
+        this.start = new int[2];
+        this.finish = new int[2];
+        this.giocatore = g;
+    }
+
+
+
+    /**
+     * @param s
+     * @param f
+     * @param g
+     */
+    public Mossa(final int[] s, final int[] f, final Boolean g) {
+        this.start = s;
+        this.finish = f;
+        this.giocatore = g;
+    }
+
+    /**
+     * @param input
+     */
+    public void tokenGen(final String input) {
+        String[]  caselle = input.split("-");
+        for (int i = 0; i < 2; i++) {
+            if (i == 0) {
+                this.start[0] = convertLettersToNumber(caselle[i]);
+                this.start[1] = Character.getNumericValue(caselle[i].charAt(1));
+            } else {
+                this.finish[0] = convertLettersToNumber(caselle[i]);
+                this.finish[1] = Character.getNumericValue(caselle[i].charAt(1));
+            }
+        }
+        System.out.println("Mossa iniziale: " + this.start[0] + this.start[1]);
+        System.out.println("Mossa finale: " + this.finish[0] + this.finish[1]);
+    }
+
+    private static int convertLettersToNumber(final String letters) {
+        int result = 0;
+        for (char letter : letters.toCharArray()) {
+            if (letter >= 'A' && letter <= 'G') {
+                result += letter - 'A' + 1;
+            } else if (letter >= 'a' && letter <= 'g') {
+                result += letter - 'a' + 1;
+            }
+        }
+        return result;
+    }
+}

@@ -6,9 +6,10 @@ import it.uniba.app.model.Tavoliere;
 import it.uniba.app.model.Timer;
 import it.uniba.app.model.Unicode;
 import it.uniba.app.view.Partita;
+import it.uniba.app.model.Mossa;
 
 /**
- * Funzioni Class.
+ * FunzioniPartita Class.
  * <<Controller>>
  */
 public class FunzioniPartita {
@@ -175,11 +176,26 @@ public class FunzioniPartita {
     }
   }
 
-
   /**
    * Metodo di stampa del tempo trascorso.
    */
   public void tempo() {
     this.timer.stampaTimer();
+  }
+
+  /**
+   * Metodo di controllo per l'input di una mossa.
+   * @param input
+   * @return
+   */
+  public Boolean isMossa(final String input) {
+    String mossaregex = new String("[A-Ga-g]+[1-7]-[A-Ga-g]+[1-7]");
+    if (input.matches(mossaregex)) {
+      Mossa m = new Mossa(true);
+      m.tokenGen(input);
+      return true;
+    } else {
+      return false;
+    }
   }
 }
