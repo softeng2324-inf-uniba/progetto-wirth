@@ -27,6 +27,10 @@ public class Partita {
     String input;
     boolean flag = true;
     do {
+      if (fp.controllocelle()) {
+        fp.vincitore();
+        flag = false;
+      } else {
       input = s.nextLine(); // Inserisce l'input dell'utente nella stringa
       if (input.matches("[A-Ga-g]+[1-7]-[A-Ga-g]+[1-7]")) {
         System.out.println("MOSSA RILEVATA.");
@@ -64,6 +68,7 @@ public class Partita {
             break;
           default:
             System.out.println("Comando non riconosciuto. Digita /help per visualizzare l'elenco dei comandi.");
+          }
         }
       }
     } while (flag);

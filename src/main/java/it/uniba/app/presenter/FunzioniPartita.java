@@ -305,4 +305,58 @@ public class FunzioniPartita {
   public void mostramosse() {
     this.list.stampaListaMosse();
   }
+
+  /**
+   * Funzione di controllo del tavoliere.
+   * @return
+   */
+  public Boolean controllocelle() {
+    for (int i = 0; i < Tavoliere.DIMENSION; i++) {
+        for (int j = 0; j < Tavoliere.DIMENSION; j++) {
+            if (!this.tavolo.getTavolo()[i][j].getStato()) {
+              return false;
+            }
+        }
+    }
+    return true;
+  }
+
+  /**
+   * Metodo di calcolo del vincitore.
+   */
+  public void vincitore() {
+    int contBlu = 0;
+    int contRed = 0;
+    String winner;
+    int pedinewinner;
+    for (int i = 0; i < Tavoliere.DIMENSION; i++) {
+      for (int j = 0; j < Tavoliere.DIMENSION; j++) {
+        if (this.tavolo.getTavolo()[i][j].getPed() != null
+            && this.tavolo.getTavolo()[i][j].getPed().getValoreP().equals(new String(Character.toChars(Unicode.BLU)))) {
+          contBlu = contBlu + 1;
+        } else {
+          if (this.tavolo.getTavolo()[i][j].getPed() != null && this.tavolo.getTavolo()[i][j].getPed().getValoreP()
+              .equals(new String(Character.toChars(Unicode.RED)))) {
+            contRed = contRed + 1;
+          }
+        }
+      }
+    }
+    if (contBlu < contRed) {
+      winner = "Rosso";
+      pedinewinner = contRed;
+      } else
+        if (contBlu > contRed) {
+          winner = "Blu";
+          pedinewinner = contBlu;
+        } else {
+        winner = "Pareggio";
+        pedinewinner = contBlu;
+      }
+      if (winner.equals("Pareggio")) {
+      System.out.println("La partita è terminata in " + winner + " con " + pedinewinner + " pedine ");
+      } else {
+      System.out.println("Il vincitore della partita è il giocatore: " + winner + " con " + pedinewinner + " pedine ");
+      }
+    }
 }
