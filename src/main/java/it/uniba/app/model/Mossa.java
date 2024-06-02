@@ -51,6 +51,14 @@ public class Mossa {
     }
 
     /**
+     * @param num
+     * @return
+     */
+    public static char intToChar(final int num) {
+        return (char) ('A' + num); // Convertiamo 1 in 'A', 2 in 'B', ...
+    }
+
+    /**
      * @return
      */
     public int[] getStart() {
@@ -77,6 +85,27 @@ public class Mossa {
      */
     public Boolean getGiocatore() {
         return giocatore;
+    }
+
+    /**
+     * Metodo che ritorna la stringa contenente la mossa effettuata.
+     * @return
+     */
+    public String stampaMossa() {
+        StringBuilder stampa = new StringBuilder();
+
+        stampa.append(intToChar(this.start[1]));
+        stampa.append((this.start[0] + 1));
+        stampa.append("-");
+        stampa.append(intToChar(this.finish[1]));
+        stampa.append((this.finish[0] + 1));
+        if (this.giocatore) {
+            stampa.append("  (B)");
+        } else {
+            stampa.append("  (R)");
+        }
+
+        return stampa.toString();
     }
 
 }

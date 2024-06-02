@@ -59,6 +59,9 @@ public class Partita {
           case "/tempo":
             fp.tempo();
             break;
+          case "/mosse":
+            fp.mostramosse();
+            break;
           default:
             System.out.println("Comando non riconosciuto. Digita /help per visualizzare l'elenco dei comandi.");
         }
