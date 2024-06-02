@@ -6,6 +6,7 @@ import it.uniba.app.model.Tavoliere;
 import it.uniba.app.model.Timer;
 import it.uniba.app.model.Unicode;
 import it.uniba.app.view.Partita;
+import it.uniba.app.model.ListaMosse;
 import it.uniba.app.model.Mossa;
 import it.uniba.app.model.Pedina;
 
@@ -18,6 +19,7 @@ public class FunzioniPartita {
     private Boolean turno;
     private Timer timer;
     private Thread timerTH;
+    private ListaMosse list;
     /**
      * Costruttore di funzioni partita.
      * @param t tavolo
@@ -27,6 +29,7 @@ public class FunzioniPartita {
         this.turno = true;
         this.timer = new Timer();
         this.timerTH = new Thread(this.timer);
+        this.list = new ListaMosse();
         timerTH.start();
     }
 
@@ -224,6 +227,7 @@ public class FunzioniPartita {
         sposta(m.getGiocatore(), m.getStart(), m.getFinish());
       }
       cattura(m.getGiocatore(), m.getFinish());
+      this.list.addMossa(m);
       changeTurno(this.turno);
       return true;
     } else {
@@ -293,5 +297,12 @@ public class FunzioniPartita {
    */
   public void changeTurno(final Boolean t) {
     this.turno = !t;
+  }
+
+  /**
+   * Funzione di stampa dell mossse.
+   */
+  public void mostramosse() {
+    this.list.stampaListaMosse();
   }
 }
