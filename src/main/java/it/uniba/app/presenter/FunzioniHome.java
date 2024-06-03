@@ -37,6 +37,9 @@ public class FunzioniHome {
         System.out.println("/Tavoliere - Mostra la posizione delle pedine sul tavoliere.");
         System.out.println("/Qualimosse - Mostra le mosse disponibili al giocatore.");
         System.out.println("/Abbandona - Se si conferma, il giocatore esce dalla partita.");
+        System.out.println("/Mosse - Restituisce lo storico delle mosse effettuate.");
+        System.out.println("/Tempo - Mostra il tempo decorso dall'inizio della partita.");
+        System.out.println("/Blocca (cella) - Rende una cella non accessibile.");
         System.out.println("/Esci - Dopo aver chiesto conferma, se è positiva l'app si chiude. Altrimenti continua.");
     }
 
