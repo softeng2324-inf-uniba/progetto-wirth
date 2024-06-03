@@ -74,6 +74,7 @@ public class Cella {
      */
     public void setSfondo(final String sf) {
         this.sfondo = sf;
+        this.stato = true;
     }
 
     /**

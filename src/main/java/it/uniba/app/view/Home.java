@@ -27,6 +27,10 @@ public class Home {
                     do {
                         input = scanner.nextLine(); // Inserisce l'input dell'utente nella stringa
                     } while (input == null);
+                    if (input.matches("^/blocca\\s+[A-Ga-g]+[1-7]$")) {
+                    System.out.println("Blocco");
+                     f.blocca(input);
+                    } else {
                     switch (input.toLowerCase()) { // Converte l'input in minuscolo.
                         case "/help":
                             f.help();
@@ -52,7 +56,8 @@ public class Home {
                         default:
                             System.out.println("Errore. Digita /help per visualizzare l'elenco dei comandi ammessi.");
                     }
-                } else {
+                }
+                    } else {
                     // Gestisci la condizione in cui non ci sono più linee di input
                     System.out.println("Nessuna linea trovata. Uscita dal programma.");
                     break;
