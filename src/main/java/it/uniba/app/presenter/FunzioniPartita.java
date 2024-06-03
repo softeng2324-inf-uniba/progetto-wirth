@@ -359,4 +359,48 @@ public class FunzioniPartita {
       System.out.println("Il vincitore della partita è il giocatore: " + winner + " con " + pedinewinner + " pedine ");
       }
     }
+
+
+/**
+ * @return
+ */
+public boolean impMovimento() {
+  int color = getColoreGiocatore(this.turno);
+  String giocatore;
+  if (this.turno) {
+    giocatore = "Blu";
+  } else {
+    giocatore = "Rosso";
+  }
+
+    for (int i = 0; i < Tavoliere.DIMENSION; i++) {
+        for (int j = 0; j < Tavoliere.DIMENSION; j++) {
+            if (this.tavolo.getTavolo()[i][j].getPed() != null
+            && this.tavolo.getTavolo()[i][j].getPed().getValoreP().equals(new String(Character.toChars(color)))) {
+                for (int k = i - 2; k <= i + 2; k++) {
+                    for (int l = j - 2; l <= j + 2; l++) {
+                        if ((k >= 0 && k < Tavoliere.DIMENSION && l >= 0
+                        && l < Tavoliere.DIMENSION) && !(k == i && l == j)) {
+                            if (!this.tavolo.getTavolo()[k][l].getStato()) {
+                                System.out.println("Ci sono mosse disponibili per il giocatore " + giocatore);
+                                return false;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    System.out.println("Nessuna mossa possibile per il colore: " + giocatore);
+    return true;
+}
+  /**
+ * Cambia il turno del gioco chiamando il metodo {@code changeTurno}.
+ */
+public final void cambiaturno() {
+  changeTurno(this.turno);
+}
+
+
+
 }
