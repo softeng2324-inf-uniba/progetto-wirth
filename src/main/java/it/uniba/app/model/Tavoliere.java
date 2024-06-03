@@ -44,6 +44,7 @@ public class Tavoliere {
             for (int j = 0; j < DIMENSION; j++) {
                 if (t.tavolo[i][j].getStato()) {
                     this.tavolo[i][j].setPed(t.tavolo[i][j].getPed());
+                    this.tavolo[i][j].setSfondo(t.tavolo[i][j].getSfondo());
                 }
             }
         }
