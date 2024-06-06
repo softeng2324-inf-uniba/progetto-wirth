@@ -37,9 +37,7 @@ public class Partita {
                 input = s.nextLine(); // Inserisce l'input dell'utente nella stringa
                 if (input.matches("[A-Ga-g]+[1-7]-[A-Ga-g]+[1-7]")) {
                     System.out.println("MOSSA RILEVATA");
-                    if (fp.effettuaMossa(input)) {
-                        fp.getTavolo().stampa(true);
-                    }
+                    fp.effettuaMossa(input);
                 } else {
                     switch (input.toLowerCase()) { // Converte l'input in minuscolo.
                         case "/help":
@@ -55,16 +53,19 @@ public class Partita {
                             System.out.println("Sei già in partita.");
                             break;
                         case "/vuoto":
-                            fp.getTavolo().stampa(false);
+                            f.vuoto();
                             break;
                         case "/tavoliere":
-                            fp.getTavolo().stampa(true);
+                            fp.stampaTavolo();
                             break;
                         case "/qualimosse":
                             fp.qualimosse();
                             break;
                         case "/tempo":
                             fp.tempo();
+                            break;
+                        case "/mosse":
+                            fp.mostramosse();
                             break;
                         default:
                 System.out.println("Comando non riconosciuto. Digita /help per visualizzare l'elenco dei comandi.");
