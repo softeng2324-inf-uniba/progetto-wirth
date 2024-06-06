@@ -36,7 +36,7 @@ public class Partita {
             if (!fp.impMovimento()) {
                 input = s.nextLine(); // Inserisce l'input dell'utente nella stringa
                 if (input.matches("[A-Ga-g]+[1-7]-[A-Ga-g]+[1-7]")) {
-                    System.out.println("MOSSA RILEVATA.");
+                    System.out.println("MOSSA RILEVATA");
                     if (fp.effettuaMossa(input)) {
                         fp.getTavolo().stampa(true);
                     }

@@ -55,7 +55,7 @@ public class FunzioniPartita {
    * @param scanner scanner del programma.
    */
   public final Boolean abbandona(final Scanner scanner) {
-    System.out.println("Inserire conferma di abbandono? ");
+    System.out.println("Inserire conferma di abbandono? (si/no)");
     do {
       String input = scanner.nextLine();
       if (!input.equalsIgnoreCase("si") && !input.equalsIgnoreCase("no")) {
@@ -197,17 +197,17 @@ public class FunzioniPartita {
               if (!this.tavolo.getTavolo()[k][l].getStato()) {
               return true;
               } else {
-                System.out.println("CASELLA PIENA" + k + l);
+                System.out.println("CASELLA PIENA -- reinserire mossa ");
                 return false;
               }
             }
           }
         }
       }
-      System.out.println("Casella irraggiungibile");
+      System.out.println("Casella irraggiungibile dalle pedine ");
       return false;
     } else {
-      System.out.println("Non hai selezionato una tua pedina");
+      System.out.println("Non hai selezionato una pedina del tuo colore ");
       return false;
     }
   }
@@ -372,7 +372,7 @@ public boolean impMovimento() {
   } else {
     giocatore = "Rosso";
   }
-
+  System.out.println("Turno del " + giocatore);
     for (int i = 0; i < Tavoliere.DIMENSION; i++) {
         for (int j = 0; j < Tavoliere.DIMENSION; j++) {
             if (this.tavolo.getTavolo()[i][j].getPed() != null
@@ -382,7 +382,7 @@ public boolean impMovimento() {
                         if ((k >= 0 && k < Tavoliere.DIMENSION && l >= 0
                         && l < Tavoliere.DIMENSION) && !(k == i && l == j)) {
                             if (!this.tavolo.getTavolo()[k][l].getStato()) {
-                                System.out.println("Ci sono mosse disponibili per il giocatore " + giocatore);
+                              System.out.println("Il giocatore " + giocatore + " può effettuare una mossa");
                                 return false;
                             }
                         }
@@ -391,7 +391,7 @@ public boolean impMovimento() {
             }
         }
     }
-    System.out.println("Nessuna mossa possibile per il colore: " + giocatore);
+    System.out.println("Nessuna mossa a disposizione per il giocatore " + giocatore);
     return true;
 }
   /**
@@ -400,7 +400,5 @@ public boolean impMovimento() {
 public final void cambiaturno() {
   changeTurno(this.turno);
 }
-
-
 
 }

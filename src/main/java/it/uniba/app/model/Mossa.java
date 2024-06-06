@@ -34,8 +34,8 @@ public class Mossa {
                 this.finish[0] = Character.getNumericValue(caselle[i].charAt(1)) - 1;
             }
         }
-        System.out.println("Mossa iniziale: " + this.start[0] + this.start[1]);
-        System.out.println("Mossa finale: " + this.finish[0] + this.finish[1]);
+        /*System.out.println("Mossa iniziale: " + this.start[0] + this.start[1]);
+        System.out.println("Mossa finale: " + this.finish[0] + this.finish[1]);*/
     }
 
     private static int convertLettersToNumber(final String letters) {

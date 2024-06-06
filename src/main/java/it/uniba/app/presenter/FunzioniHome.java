@@ -52,11 +52,11 @@ public class FunzioniHome {
      */
     public static void chiusuragioco(final Scanner scanner) {
         Boolean flag = true;
-        System.out.println("Sei sicuro di voler uscire dal gioco?(si/no)");
+        System.out.println("Sei sicuro di voler uscire dal gioco? (si/no)");
         do {
             String input = scanner.nextLine();
             if (!input.equalsIgnoreCase("si") && !input.equalsIgnoreCase("no")) {
-                System.out.println("inserisci una conferma (si/no)");
+                System.out.println("Digitare una conferma (si/no)");
             }
             if (input.equalsIgnoreCase("si")) {
                 System.out.println("Stai uscendo dal gioco in maniera corretta.");
@@ -127,7 +127,7 @@ public class FunzioniHome {
         }
 
         if (contaB >= MAX_BLOCCHI) {
-            System.out.println("Hai già bloccato 9 caselle");
+            System.out.println("Hai raggiunto il numero massimo di caselle bloccabili (9 caselle)");
             check2 = false;
         }
 
