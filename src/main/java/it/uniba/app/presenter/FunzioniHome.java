@@ -64,7 +64,7 @@ public class FunzioniHome {
             if (input.equalsIgnoreCase("si")) {
                 System.out.println("Stai uscendo dal gioco in maniera corretta.");
                 scanner.close();
-                System.exit(0);
+                Runtime.getRuntime().exit(0);
             } else if (input.equalsIgnoreCase("no")) {
                 System.out.println("Sei ancora in gioco");
                 flag = false;
