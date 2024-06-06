@@ -38,8 +38,9 @@ public class FunzioniPartita {
     }
 
     /**
-     * @param scanner
-     * @param f
+     * Metodo per iniziare una partita.
+     * @param scanner Scanner di input.
+     * @param f Oggetto FunzioniHome.
      */
     public void iniziapartita(final Scanner scanner, final FunzioniHome f) {
       Partita p = new Partita();
@@ -48,13 +49,13 @@ public class FunzioniPartita {
     }
 
     /**
-     * @return
+     * Metodo di stampa del tavoliere pieno.
      */
     public void stampaTavolo() {
       this.tavolo.stampa(true);
     }
 
-    /**
+  /**
    * Procedura che consente di abbandonare la partita.
    * @param scanner scanner del programma.
    */
@@ -155,6 +156,7 @@ public class FunzioniPartita {
   }
 
   /**
+   * Metodo di controllo se la mossa è possibile.
    * @param t
    * @param s
    * @param f
@@ -188,8 +190,7 @@ public class FunzioniPartita {
 
   /**
    * Funzione che sceglie la mossa da effettuare.
-   * @param input
-   * @return
+   * @param input stringa della mossa da effettuare
    */
   public void effettuaMossa(final String input) {
     Mossa m = new Mossa(this.turno);
@@ -202,15 +203,15 @@ public class FunzioniPartita {
       }
       cattura(m.getGiocatore(), m.getFinish());
       this.list.addMossa(m);
-      changeTurno(this.turno);
+      changeTurno();
       this.tavolo.stampa(true);
     }
   }
 
   /**
    * Metodo che effettua la mossa di clonazione.
-   * @param b
-   * @param f
+   * @param b colore del giocatore
+   * @param f posizione di arrivo della pedina
    */
   public void clona(final Boolean b, final int[] f) {
           Pedina ped = new Pedina(util.getColoreGiocatore(b));
@@ -219,9 +220,9 @@ public class FunzioniPartita {
 
   /**
    * Metodo che effettua la mossa di spostamento.
-   * @param b
-   * @param s
-   * @param f
+   * @param b colore del giocatore
+   * @param s posizione di inizio della pedina
+   * @param f posizione di arrivo della pedina
    */
   public void sposta(final Boolean b, final int[] s, final int[] f) {
           Pedina ped = new Pedina(util.getColoreGiocatore(b));
@@ -231,8 +232,8 @@ public class FunzioniPartita {
 
   /**
    * Metodo di cattura pedine.
-   * @param b
-   * @param f
+   * @param b colore del giocatore
+   * @param f posizione di arrivo della pedina
    */
   public void cattura(final Boolean b, final int[] f) {
     String c = new String(Character.toChars(util.getColoreGiocatore(b)));
@@ -250,10 +251,10 @@ public class FunzioniPartita {
   }
 
   /**
-   * @param t
+   * Metodo di cambio turno.
    */
-  public void changeTurno(final Boolean t) {
-    this.turno = !t;
+  public void changeTurno() {
+    this.turno = !this.turno;
   }
 
   /**
@@ -265,7 +266,7 @@ public class FunzioniPartita {
 
   /**
    * Funzione di controllo del tavoliere.
-   * @return
+   * @return booleano di controllo
    */
   public Boolean controllocelle() {
     for (int i = 0; i < Tavoliere.DIMENSION; i++) {
@@ -279,7 +280,7 @@ public class FunzioniPartita {
   }
 
   /**
-   * Metodo di calcolo del vincitore.
+   * Metodo per il calcolo del vincitore.
    */
   public void vincitore() {
     int contBlu = 0;
@@ -308,7 +309,8 @@ public class FunzioniPartita {
 
 
 /**
- * @return
+ * Metodo di controllo sulla possibilità di movimento di un giocatore.
+ * @return boleano di controllo
  */
 public boolean impMovimento() {
   int color = util.getColoreGiocatore(this.turno);
@@ -334,12 +336,6 @@ public boolean impMovimento() {
     }
     System.out.println("Nessuna mossa a disposizione per il giocatore " + giocatore);
     return true;
-}
-  /**
- * Cambia il turno del gioco chiamando il metodo {@code changeTurno}.
- */
-public final void cambiaturno() {
-  changeTurno(this.turno);
 }
 
 }

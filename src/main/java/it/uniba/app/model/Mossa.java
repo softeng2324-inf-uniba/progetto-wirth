@@ -14,7 +14,8 @@ public class Mossa {
     private Boolean giocatore;
 
     /**
-     * @param g
+     * Costruttore di Mossa.
+     * @param g Giocatore che effettua la mossa.
      */
     public Mossa(final Boolean g) {
         this.start = new int[2];
@@ -23,7 +24,8 @@ public class Mossa {
     }
 
     /**
-     * @param input
+     * Metodo di separazione dell' input per poter salvare all'interno degli attributi start e finish.
+     * @param input Stringa in input iniziale.
      */
     public void tokenGen(final String input, final Utilities util) {
         String[]  caselle = input.split("-");
@@ -36,20 +38,20 @@ public class Mossa {
                 this.finish[0] = Character.getNumericValue(caselle[i].charAt(1)) - 1;
             }
         }
-        /*System.out.println("Mossa iniziale: " + this.start[0] + this.start[1]);
-        System.out.println("Mossa finale: " + this.finish[0] + this.finish[1]);*/
     }
 
     /**
-     * @param num
-     * @return
+     * Funzione che converte il valore int passato in input nel carattere corrispondente (1 -> A, 2 -> B).
+     * @param num int passato in input.
+     * @return Carattere corrispondente.
      */
     public static char intToChar(final int num) {
-        return (char) ('A' + num); // Convertiamo 1 in 'A', 2 in 'B', ...
+        return (char) ('A' + num);
     }
 
     /**
-     * @return
+     * Funzione get delle posizioni riga/colonna della cella iniziali.
+     * @return Array di int formato da riga/colonna.
      */
     public int[] getStart() {
         if (this.start != null) {
@@ -60,7 +62,8 @@ public class Mossa {
     }
 
     /**
-     * @return
+     * Funzione get delle posizioni riga/colonna della cella iniziali.
+     * @return Array di int formato da riga/colonna.
      */
     public int[] getFinish() {
          if (this.finish != null) {
@@ -71,15 +74,16 @@ public class Mossa {
     }
 
     /**
-     * @return
+     * Funzione get del giocatore che effettua la mossa.
+     * @return Giocatore come true/false per Blu/Rosso.
      */
     public Boolean getGiocatore() {
         return giocatore;
     }
 
     /**
-     * Metodo che ritorna la stringa contenente la mossa effettuata.
-     * @return
+     * Funzione che ritorna la stringa contenente la mossa effettuata.
+     * @return Mossa secondo il formato di stampa.
      */
     public String stampaMossa() {
         StringBuilder stampa = new StringBuilder();

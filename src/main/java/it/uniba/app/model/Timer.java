@@ -9,6 +9,12 @@ public class Timer implements Runnable {
     public static final int ORA = 3600;
     public static final int MINUTO = 60;
     private int counter = 0;
+
+
+    /**
+     * Chiamiamo L'Override sul metodo run() dell'interfaccia Runnable,
+     * per poter rendere questa classe un thread.
+     */
     @Override
     public final void run() {
         Boolean running = true;
@@ -16,7 +22,6 @@ public class Timer implements Runnable {
             try {
                 Thread.sleep(SECONDO); // Pausa di 1 secondo
                 this.counter++;
-                //System.out.println("Timer: " + counter + " secondi");
             } catch (InterruptedException e) {
                 System.out.println("Il Timer è stato interrotto.");
                 stampaTimer();

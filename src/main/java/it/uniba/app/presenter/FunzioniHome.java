@@ -50,7 +50,7 @@ public class FunzioniHome {
     }
 
     /**
-     * La funzione ha il compito di chiudere il gioco in maniera corretta.
+     * Metodo per poter chiudere il gioco in maniera corretta.
      * Viene eseguito dopo aver digitato /esci.
      */
     public void chiusuragioco(final Scanner scanner) {
@@ -74,7 +74,7 @@ public class FunzioniHome {
 
     /**
      * Metodo che inizia una nuova partita.
-     * @param scanner Scanner per leggere l'input dell'utente
+     * @param scanner Scanner per leggere l'input dell'utente.
      */
     public void gioca(final Scanner scanner) {
         FunzioniPartita fp = new FunzioniPartita(new Tavoliere(this.tavolo));
@@ -95,7 +95,7 @@ public class FunzioniHome {
      * @param input
      */
     public void blocca(final String input) {
-        // dichiaro riga e colonna per poi bloccare con lo sfondo lì
+        // dichiaro riga e colonna per poi bloccare con lo sfondo in quella cella.
         // dichiaro booleani di controllo e un contatore di blocchi nel tavoliere.
         int contaB = 0;
         int colonna = 0;
@@ -118,7 +118,7 @@ public class FunzioniHome {
 
         // blocco la casella
 
-        //conta blocchi all'interno del tavolo
+        //conta blocchi in totale all'interno del tavolo
         for (int i = 0; i < Tavoliere.DIMENSION; i++) {
             for (int j = 0; j < Tavoliere.DIMENSION; j++) {
                 if (!this.tavolo.getTavolo()[i][j].getSfondo().equals("")) {
@@ -131,7 +131,7 @@ public class FunzioniHome {
             System.out.println("Hai raggiunto il numero massimo di caselle bloccabili (9 caselle)");
         } else {
 
-        // controllo se intorno al blocc si trova una pedina
+        // controllo se intorno al blocca si trova una pedina
         if (!this.tavolo.getTavolo()[riga][colonna].getStato()) {
             for (int k = riga - 2; k <= riga + 2; k++) {
                 for (int l = colonna - 2; l <= colonna + 2; l++) {

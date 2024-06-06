@@ -23,13 +23,12 @@ public class Cella {
      * Costruttore vuoto di cella.
      */
     public Cella() {
-        // istanziazione con carattere vuoto unicode
         this.stato = false;
         this.sfondo = "";
     }
 
     /**
-     * funzione get che restituisce la pedina.
+     * Funzione get che restituisce la pedina.
      * @return Pedina all'interno della cella.
      */
     public Pedina getPed() {
@@ -41,7 +40,7 @@ public class Cella {
     }
 
     /**
-     * funzione get che restituisce lo sfondo.
+     * Funzione get che restituisce lo sfondo della cella.
      * @return sfondo all'interno della cella.
      */
     public String getSfondo() {
@@ -49,7 +48,7 @@ public class Cella {
     }
 
     /**
-     * funzione get che restituisce lo stato.
+     * Funzione get che restituisce lo stato della cella.
      * @return stato in booleano "pieno/vuoto" della cella.
      */
     public Boolean getStato() {
@@ -57,7 +56,7 @@ public class Cella {
     }
 
     /**
-     * funzione set che imposta la pedina.
+     * Metodo set che imposta la pedina.
      */
     public void setPed(final Pedina p) {
         if (p == null) {
@@ -70,7 +69,7 @@ public class Cella {
     }
 
     /**
-     * funzione set che imposta lo sfondo.
+     * Metodo set che imposta lo sfondo.
      */
     public void setSfondo(final String sf) {
         this.sfondo = sf;
@@ -78,7 +77,7 @@ public class Cella {
     }
 
     /**
-     * funzione set che imposta lo stato.
+     * Metodo set che imposta lo stato.
      */
     public void setStato(final Boolean s) {
         this.stato = s;

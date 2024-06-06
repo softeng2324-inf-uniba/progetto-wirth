@@ -73,7 +73,7 @@ public class Partita {
                 }
             } else {
                 System.out.println("Cambio turno");
-                fp.cambiaturno();
+                fp.changeTurno();
             }
           }
         } while (flag);
