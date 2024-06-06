@@ -74,9 +74,10 @@ public class FunzioniHome {
      * @param scanner Scanner per leggere l'input dell'utente
      */
     public void gioca(final Scanner scanner) {
-        FunzioniPartita fp = new FunzioniPartita(this.tavolo);
+        FunzioniPartita fp = new FunzioniPartita(new Tavoliere(this.tavolo));
         this.tavolo.stampa(true);
         fp.iniziapartita(scanner, this);
+        this.tavolo = new Tavoliere();
     }
 
     /**
