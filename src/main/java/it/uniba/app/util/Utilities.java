@@ -16,15 +16,14 @@ public class Utilities {
 
     /**
      * Funzione che restituisce numero di blocchi intorno a una certa pedina i,j.
-     * @param i
-     * @param j
-     * @return
+     * @param i riga della cella.
+     * @param j colonna della cella.
+     * @return numero di blocchi torno.
      */
     public int contaBlocchi(final int i, final int j, final Tavoliere t) {
         int conta = 0;
         for (int k = i - 2; k <= i + 2; k++) {
             for (int l = j - 2; l <= j + 2; l++) {
-
                 if ((k >= 0 && k < Tavoliere.DIMENSION && l >= 0 && l < Tavoliere.DIMENSION)
                         && !t.getTavolo()[k][l].getSfondo().equals("")) {
                     conta++;
@@ -36,8 +35,8 @@ public class Utilities {
 
     /**
      * Funzione get per far ritornare il nome del giocatore in input.
-     * @param b
-     * @return
+     * @param b turno.
+     * @return nome del giocatore Blu/Rosso.
      */
     public String getNome(final Boolean b) {
         if (b) {
@@ -49,8 +48,8 @@ public class Utilities {
 
     /**
    * Funzione che ritorna il carattere unicode del giocatore chiamante.
-   * @param b
-   * @return
+   * @param b turno del giocatore corrente
+   * @return intero unicode del colore del giocatore
    */
   public int getColoreGiocatore(final Boolean b) {
     if (b) {
@@ -89,9 +88,10 @@ public class Utilities {
 
 
   /**
- * @param letters
- * @return
- */
+   * Funzione che converte le lettere nei rispettivi numeri (A -> 1, B -> 2).
+   * @param letters cella di cui convertire la lettera
+   * @return intero corrispondente alla lettera in input
+   */
 public int convertLettersToNumber(final String letters) {
     int result = 0;
     for (char letter : letters.toCharArray()) {

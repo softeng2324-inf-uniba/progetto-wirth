@@ -18,7 +18,8 @@ public class ListaMosse {
     }
 
     /**
-     * @param m
+     * Metodo che aggiunge una mossa all'array ListaMosse.
+     * @param m Mossa da aggiungere alla lista.
      */
     public void addMossa(final Mossa m) {
         this.listaMosse.add(m);
