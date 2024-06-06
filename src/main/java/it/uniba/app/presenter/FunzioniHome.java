@@ -4,6 +4,7 @@ import java.util.Scanner;
 
 import it.uniba.app.model.Tavoliere;
 import it.uniba.app.model.Unicode;
+import it.uniba.app.util.Utilities;
 import it.uniba.app.view.Home;
 
 /**
@@ -14,11 +15,13 @@ public class FunzioniHome {
     public static final int MAX_BLOCCHI = 9;
     public static final int MAX_BLOCCHI_AD = 6;
     private Tavoliere tavolo;
+    private Utilities util;
     /**
      * Costruttore per Funzioni.
      */
     public FunzioniHome() {
         this.tavolo = new Tavoliere();
+        this.util = new Utilities();
     }
 
     /**
@@ -50,7 +53,7 @@ public class FunzioniHome {
      * La funzione ha il compito di chiudere il gioco in maniera corretta.
      * Viene eseguito dopo aver digitato /esci.
      */
-    public static void chiusuragioco(final Scanner scanner) {
+    public void chiusuragioco(final Scanner scanner) {
         Boolean flag = true;
         System.out.println("Sei sicuro di voler uscire dal gioco? (si/no)");
         do {
@@ -61,7 +64,7 @@ public class FunzioniHome {
             if (input.equalsIgnoreCase("si")) {
                 System.out.println("Stai uscendo dal gioco in maniera corretta.");
                 scanner.close();
-                System.exit(0);
+                Runtime.getRuntime().exit(0);
             } else if (input.equalsIgnoreCase("no")) {
                 System.out.println("Sei ancora in gioco");
                 flag = false;
@@ -81,10 +84,10 @@ public class FunzioniHome {
     }
 
     /**
-     * @return
+     * Metodo di stampa del tavoliere vuoto.
      */
-    public Tavoliere getTavolo() {
-        return this.tavolo;
+    public void vuoto() {
+        this.tavolo.stampa(false);
     }
 
     /**
@@ -98,7 +101,6 @@ public class FunzioniHome {
         int colonna = 0;
         int riga = 0;
         boolean check = true;
-        boolean check2 = true;
 
         // splitto il comando /blocca (spazio) CASELLA
         String[] casella = input.split("\\s");
@@ -108,17 +110,15 @@ public class FunzioniHome {
         // risplitto casella[1] appena cambia da lettera a numero
         String[] rigcol = casella[1].split("(?<=\\D)(?=\\d)");
 
-        // converto la letterea A in 0 / B in 1 ... e la metto in colonna
-        if (rigcol[0].charAt(0) >= 'A' && rigcol[0].charAt(0) <= 'G') {
-            colonna += rigcol[0].charAt(0) - 'A';
-        } else if (rigcol[0].charAt(0) >= 'a' && rigcol[0].charAt(0) <= 'g') {
-            colonna += rigcol[0].charAt(0) - 'a';
-        }
+        // converto la lettera scritto nella stringa in un int e lo metto in colonna
+        colonna = util.convertLettersToNumber(rigcol[0]);
 
         // converto il numero scritto nella stringa in un int e lo metto in riga
         riga = Character.getNumericValue(rigcol[1].charAt(0)) - 1;
 
         // blocco la casella
+
+        //conta blocchi all'interno del tavolo
         for (int i = 0; i < Tavoliere.DIMENSION; i++) {
             for (int j = 0; j < Tavoliere.DIMENSION; j++) {
                 if (!this.tavolo.getTavolo()[i][j].getSfondo().equals("")) {
@@ -129,8 +129,7 @@ public class FunzioniHome {
 
         if (contaB >= MAX_BLOCCHI) {
             System.out.println("Hai raggiunto il numero massimo di caselle bloccabili (9 caselle)");
-            check2 = false;
-        }
+        } else {
 
         // controllo se intorno al blocc si trova una pedina
         if (!this.tavolo.getTavolo()[riga][colonna].getStato()) {
@@ -138,40 +137,21 @@ public class FunzioniHome {
                 for (int l = colonna - 2; l <= colonna + 2; l++) {
                     if (k >= 0 && k < Tavoliere.DIMENSION && l >= 0 && l < Tavoliere.DIMENSION) {
                         if (this.tavolo.getTavolo()[k][l].getPed() != null) {
-                            if (contaBlocchi(k, l) > MAX_BLOCCHI_AD) {
-                                    check = false;
+                            if (util.contaBlocchi(k, l, this.tavolo) > MAX_BLOCCHI_AD) {
+                                check = false;
+                                System.out.println("Blocco non riuscito: Bloccheresti una pedina");
                             }
                         }
                     }
                 }
             }
-            if (check && check2) {
+            if (check) {
                 this.tavolo.getTavolo()[riga][colonna].setSfondo(new String(Character.toChars(Unicode.ROCCIA)));
                 this.tavolo.stampa(true);
             }
-
-        } else if (check) {
+        } else {
             System.out.println("Casella già occupata");
         }
-    }
-
-    /**
-     * Funzione che restituisce numero di blocchi intorno a una certa pedina i,j.
-     * @param i
-     * @param j
-     * @return
-     */
-    public int contaBlocchi(final int i, final int j) {
-        int conta = 0;
-        for (int k = i - 2; k <= i + 2; k++) {
-            for (int l = j - 2; l <= j + 2; l++) {
-
-                if ((k >= 0 && k < Tavoliere.DIMENSION && l >= 0 && l < Tavoliere.DIMENSION)
-                        && !this.tavolo.getTavolo()[k][l].getSfondo().equals("")) {
-                    conta++;
-                }
-            }
         }
-        return conta;
     }
 }

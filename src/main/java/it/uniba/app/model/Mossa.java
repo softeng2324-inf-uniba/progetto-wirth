@@ -2,6 +2,8 @@ package it.uniba.app.model;
 
 import java.util.Arrays;
 
+import it.uniba.app.util.Utilities;
+
 /**
  * Mossa Class.
  * <<Entity>>
@@ -23,31 +25,19 @@ public class Mossa {
     /**
      * @param input
      */
-    public void tokenGen(final String input) {
+    public void tokenGen(final String input, final Utilities util) {
         String[]  caselle = input.split("-");
         for (int i = 0; i < 2; i++) {
             if (i == 0) {
-                this.start[1] = convertLettersToNumber(caselle[i]) - 1;
+                this.start[1] = util.convertLettersToNumber(caselle[i]);
                 this.start[0] = Character.getNumericValue(caselle[i].charAt(1)) - 1;
             } else {
-                this.finish[1] = convertLettersToNumber(caselle[i]) - 1;
+                this.finish[1] = util.convertLettersToNumber(caselle[i]);
                 this.finish[0] = Character.getNumericValue(caselle[i].charAt(1)) - 1;
             }
         }
         /*System.out.println("Mossa iniziale: " + this.start[0] + this.start[1]);
         System.out.println("Mossa finale: " + this.finish[0] + this.finish[1]);*/
-    }
-
-    private static int convertLettersToNumber(final String letters) {
-        int result = 0;
-        for (char letter : letters.toCharArray()) {
-            if (letter >= 'A' && letter <= 'G') {
-                result += letter - 'A' + 1;
-            } else if (letter >= 'a' && letter <= 'g') {
-                result += letter - 'a' + 1;
-            }
-        }
-        return result;
     }
 
     /**

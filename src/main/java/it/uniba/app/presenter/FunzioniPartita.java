@@ -5,6 +5,7 @@ import java.util.Scanner;
 import it.uniba.app.model.Tavoliere;
 import it.uniba.app.model.Timer;
 import it.uniba.app.model.Unicode;
+import it.uniba.app.util.Utilities;
 import it.uniba.app.view.Partita;
 import it.uniba.app.model.ListaMosse;
 import it.uniba.app.model.Mossa;
@@ -20,6 +21,8 @@ public class FunzioniPartita {
     private Timer timer;
     private Thread timerTH;
     private ListaMosse list;
+    private Utilities util;
+
     /**
      * Costruttore di funzioni partita.
      * @param t tavolo
@@ -30,6 +33,7 @@ public class FunzioniPartita {
         this.timer = new Timer();
         this.timerTH = new Thread(this.timer);
         this.list = new ListaMosse();
+        this.util = new Utilities();
         timerTH.start();
     }
 
@@ -46,8 +50,8 @@ public class FunzioniPartita {
     /**
      * @return
      */
-    public Tavoliere getTavolo() {
-      return this.tavolo;
+    public void stampaTavolo() {
+      this.tavolo.stampa(true);
     }
 
     /**
@@ -63,13 +67,8 @@ public class FunzioniPartita {
       }
       if (input.equalsIgnoreCase("si")) {
         System.out.println("Abbandono effettuato");
-        int pedinevincitore = contaPedine();
-        String vincitore;
-        if (!this.turno) {
-          vincitore = "Blu";
-        } else {
-          vincitore = "Rosso";
-        }
+        int pedinevincitore = util.contaPedine(this.tavolo, !this.turno);
+        String vincitore = util.getNome(!this.turno);
         System.out.println("Il giocatore " + vincitore + " ha vinto con " + pedinevincitore + " pedine");
         return false;
       } else if (input.equalsIgnoreCase("no")) {
@@ -79,32 +78,7 @@ public class FunzioniPartita {
     } while (true);
   }
 
-  /**
-   * Funzione che ritorna il numero di pedine di chi sta abbandonando la partita.
-   * @return int numero di pedine vinte.
-   */
-  public final int contaPedine() {
-    int contBlu = 0;
-    int contRed = 0;
-    for (int i = 0; i < Tavoliere.DIMENSION; i++) {
-      for (int j = 0; j < Tavoliere.DIMENSION; j++) {
-        if (this.tavolo.getTavolo()[i][j].getPed() != null
-            && this.tavolo.getTavolo()[i][j].getPed().getValoreP().equals(new String(Character.toChars(Unicode.BLU)))) {
-          contBlu = contBlu + 1;
-        } else {
-          if (this.tavolo.getTavolo()[i][j].getPed() != null && this.tavolo.getTavolo()[i][j].getPed().getValoreP()
-              .equals(new String(Character.toChars(Unicode.RED)))) {
-            contRed = contRed + 1;
-          }
-        }
-      }
-    }
-    if (!this.turno) {
-      return contBlu;
-    } else {
-      return contRed;
-    }
-  }
+
 
   /**
    * Funzione che stampa il tavolo con le mosse possibili del giocatore
@@ -112,8 +86,8 @@ public class FunzioniPartita {
    */
   public void qualimosse() {
     Tavoliere t = new Tavoliere(this.tavolo);
-    mosseGialle(getColoreGiocatore(this.turno), t);
-    mosseDistanza(getColoreGiocatore(this.turno), t);
+    mosseGialle(util.getColoreGiocatore(this.turno), t);
+    mosseDistanza(util.getColoreGiocatore(this.turno), t);
     t.stampa(true);
   }
 
@@ -187,7 +161,7 @@ public class FunzioniPartita {
    * @return
    */
   public Boolean isAvailable(final Boolean t, final int[] s, final int[] f) {
-    String c = new String(Character.toChars(getColoreGiocatore(t)));
+    String c = new String(Character.toChars(util.getColoreGiocatore(t)));
     if (this.tavolo.getTavolo()[s[0]][s[1]].getPed() != null
     && this.tavolo.getTavolo()[s[0]][s[1]].getPed().getValoreP().equals(c)) {
       for (int k = s[0] - 2; k <= s[0] + 2; k++) {
@@ -217,9 +191,9 @@ public class FunzioniPartita {
    * @param input
    * @return
    */
-  public Boolean effettuaMossa(final String input) {
+  public void effettuaMossa(final String input) {
     Mossa m = new Mossa(this.turno);
-    m.tokenGen(input);
+    m.tokenGen(input, this.util);
     if (isAvailable(m.getGiocatore(), m.getStart(), m.getFinish())) {
       if (this.tavolo.isAdiacente(m.getStart()[0], m.getStart()[1], m.getFinish()[0], m.getFinish()[1])) {
         clona(m.getGiocatore(), m.getFinish());
@@ -229,9 +203,7 @@ public class FunzioniPartita {
       cattura(m.getGiocatore(), m.getFinish());
       this.list.addMossa(m);
       changeTurno(this.turno);
-      return true;
-    } else {
-      return false;
+      this.tavolo.stampa(true);
     }
   }
 
@@ -241,7 +213,7 @@ public class FunzioniPartita {
    * @param f
    */
   public void clona(final Boolean b, final int[] f) {
-          Pedina ped = new Pedina(getColoreGiocatore(b));
+          Pedina ped = new Pedina(util.getColoreGiocatore(b));
           this.tavolo.getTavolo()[f[0]][f[1]].setPed(ped);
   }
 
@@ -252,24 +224,9 @@ public class FunzioniPartita {
    * @param f
    */
   public void sposta(final Boolean b, final int[] s, final int[] f) {
-          Pedina ped = new Pedina(getColoreGiocatore(b));
+          Pedina ped = new Pedina(util.getColoreGiocatore(b));
           this.tavolo.getTavolo()[s[0]][s[1]].setPed(null);
           this.tavolo.getTavolo()[f[0]][f[1]].setPed(ped);
-  }
-
-  /**
-   * Funzione che ritorna il carattere unicode del giocatore chiamante.
-   * @param b
-   * @return
-   */
-  public int getColoreGiocatore(final Boolean b) {
-    int color;
-    if (b) {
-    color = Unicode.BLU;
-    } else {
-    color = Unicode.RED;
-    }
-    return color;
   }
 
   /**
@@ -278,8 +235,8 @@ public class FunzioniPartita {
    * @param f
    */
   public void cattura(final Boolean b, final int[] f) {
-    String c = new String(Character.toChars(getColoreGiocatore(b)));
-    Pedina ped = new Pedina(getColoreGiocatore(b));
+    String c = new String(Character.toChars(util.getColoreGiocatore(b)));
+    Pedina ped = new Pedina(util.getColoreGiocatore(b));
     for (int k = f[0] - 1; k <= f[0] + 1; k++) {
       for (int l = f[1] - 1; l <= f[1] + 1; l++) {
         if (k >= 0 && k < Tavoliere.DIMENSION && l >= 0 && l < Tavoliere.DIMENSION) {
@@ -329,25 +286,14 @@ public class FunzioniPartita {
     int contRed = 0;
     String winner;
     int pedinewinner;
-    for (int i = 0; i < Tavoliere.DIMENSION; i++) {
-      for (int j = 0; j < Tavoliere.DIMENSION; j++) {
-        if (this.tavolo.getTavolo()[i][j].getPed() != null
-            && this.tavolo.getTavolo()[i][j].getPed().getValoreP().equals(new String(Character.toChars(Unicode.BLU)))) {
-          contBlu = contBlu + 1;
-        } else {
-          if (this.tavolo.getTavolo()[i][j].getPed() != null && this.tavolo.getTavolo()[i][j].getPed().getValoreP()
-              .equals(new String(Character.toChars(Unicode.RED)))) {
-            contRed = contRed + 1;
-          }
-        }
-      }
-    }
+    contBlu = util.contaPedine(this.tavolo, true);
+    contRed = util.contaPedine(this.tavolo, false);
     if (contBlu < contRed) {
-      winner = "Rosso";
+      winner = util.getNome(false);
       pedinewinner = contRed;
       } else
         if (contBlu > contRed) {
-          winner = "Blu";
+          winner = util.getNome(true);
           pedinewinner = contBlu;
         } else {
         winner = "Pareggio";
@@ -365,13 +311,8 @@ public class FunzioniPartita {
  * @return
  */
 public boolean impMovimento() {
-  int color = getColoreGiocatore(this.turno);
-  String giocatore;
-  if (this.turno) {
-    giocatore = "Blu";
-  } else {
-    giocatore = "Rosso";
-  }
+  int color = util.getColoreGiocatore(this.turno);
+  String giocatore = util.getNome(this.turno);
   System.out.println("Turno del " + giocatore);
     for (int i = 0; i < Tavoliere.DIMENSION; i++) {
         for (int j = 0; j < Tavoliere.DIMENSION; j++) {

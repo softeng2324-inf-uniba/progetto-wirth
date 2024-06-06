@@ -28,7 +28,6 @@ public class Home {
                         input = scanner.nextLine(); // Inserisce l'input dell'utente nella stringa
                     } while (input == null);
                     if (input.matches("^/blocca\\s+[A-Ga-g]+[1-7]$")) {
-                    System.out.println("Blocco");
                      f.blocca(input);
                     } else {
                     switch (input.toLowerCase()) { // Converte l'input in minuscolo.
@@ -42,7 +41,7 @@ public class Home {
                             f.gioca(scanner);
                             break;
                         case "/vuoto":
-                            f.getTavolo().stampa(false);
+                            f.vuoto();
                             break;
                         case "/tavoliere":
                             System.out.println("Prima digita /gioca per avviare una nuova partita");
@@ -51,6 +50,12 @@ public class Home {
                             System.out.println("Prima digita /gioca per avviare una nuova partita");
                             break;
                         case "/abbandona":
+                            System.out.println("Prima digita /gioca per avviare una nuova partita");
+                            break;
+                        case "/tempo":
+                            System.out.println("Prima digita /gioca per avviare una nuova partita");
+                            break;
+                        case "/mosse":
                             System.out.println("Prima digita /gioca per avviare una nuova partita");
                             break;
                         default:
