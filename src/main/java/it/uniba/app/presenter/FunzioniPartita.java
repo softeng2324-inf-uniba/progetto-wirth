@@ -33,8 +33,8 @@ public class FunzioniPartita {
         this.timer = new Timer();
         this.timerTH = new Thread(this.timer);
         this.list = new ListaMosse();
-        timerTH.start();
         this.util = new Utilities();
+        timerTH.start();
     }
 
     /**
