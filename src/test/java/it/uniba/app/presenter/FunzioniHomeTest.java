@@ -37,7 +37,7 @@ class FunzioniHomeTest {
 
     @Test
     @DisplayName("Verifichiamo la stampa del tavoliere vuoto, non dovrebbe lanciare eccezzioni")
-    public void testStampaTavoloVuoto() {
+    void testStampaTavoloVuoto() {
         assertDoesNotThrow(() -> fh.vuoto(),
         "non dovrebbe lanciare eccezioni la stampa del tavoliere vuoto");
     }
