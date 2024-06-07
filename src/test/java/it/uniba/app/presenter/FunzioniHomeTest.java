@@ -16,7 +16,7 @@ import java.util.Scanner;
 /**
  *  Test class di FunzioniHome.java.
  */
-public class FunzioniHomeTest {
+class FunzioniHomeTest {
 
     private FunzioniHome fh;
     /**
