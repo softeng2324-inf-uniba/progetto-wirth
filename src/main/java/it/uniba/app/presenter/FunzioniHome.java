@@ -25,6 +25,13 @@ public class FunzioniHome {
     }
 
     /**
+     * @return variabile tavolo
+     */
+    public Tavoliere getTavolo() {
+        return this.tavolo;
+    }
+
+    /**
      * funzione di inizializzazione dell'app.
      * @param scanner
      */
@@ -53,8 +60,7 @@ public class FunzioniHome {
      * Metodo per poter chiudere il gioco in maniera corretta.
      * Viene eseguito dopo aver digitato /esci.
      */
-    public void chiusuragioco(final Scanner scanner) {
-        Boolean flag = true;
+    public Boolean chiusuragioco(final Scanner scanner) {
         System.out.println("Sei sicuro di voler uscire dal gioco? (si/no)");
         do {
             String input = scanner.nextLine();
@@ -63,13 +69,12 @@ public class FunzioniHome {
             }
             if (input.equalsIgnoreCase("si")) {
                 System.out.println("Stai uscendo dal gioco in maniera corretta.");
-                scanner.close();
-                Runtime.getRuntime().exit(0);
+                return false;
             } else if (input.equalsIgnoreCase("no")) {
                 System.out.println("Sei ancora in gioco");
-                flag = false;
+                return true;
             }
-        } while (flag);
+        } while (true);
     }
 
     /**
