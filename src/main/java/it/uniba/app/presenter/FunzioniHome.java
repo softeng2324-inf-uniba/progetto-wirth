@@ -25,9 +25,10 @@ public class FunzioniHome {
     }
 
     /**
+     * Funzione di getTavoliere.
      * @return variabile tavolo
      */
-    public Tavoliere getTavolo() {
+    public Tavoliere getTavoliere() {
         return this.tavolo;
     }
 

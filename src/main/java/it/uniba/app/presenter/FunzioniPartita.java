@@ -49,6 +49,14 @@ public class FunzioniPartita {
     }
 
     /**
+     * Funzione di getTavolo.
+     * @return variabile tavolo
+     */
+    public Tavoliere getTavoliere() {
+      return this.tavolo;
+    }
+
+    /**
      * Metodo di stampa del tavoliere pieno.
      */
     public void stampaTavolo() {
