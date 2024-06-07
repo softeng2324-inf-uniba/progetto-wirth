@@ -20,6 +20,7 @@ public class Home {
      */
     public void menu(final Scanner scanner, final FunzioniHome f) {
         String input = null;
+        Boolean flag = true;
         try {
             do {
                 System.out.println("Inserire comando (preceduto da /)");
@@ -35,7 +36,7 @@ public class Home {
                             f.help();
                             break;
                         case "/esci":
-                            f.chiusuragioco(scanner);
+                            flag = f.chiusuragioco(scanner);
                             break;
                         case "/gioca":
                             f.gioca(scanner);
@@ -65,12 +66,11 @@ public class Home {
                     } else {
                     // Gestisci la condizione in cui non ci sono più linee di input
                     System.out.println("Nessuna linea trovata. Uscita dal programma.");
-                    break;
                 }
-            } while (true);
-            // Confronta l'input con "esci" senza contare maiuscole.
+            } while (flag);
         } catch (Exception e) {
             e.printStackTrace(); // Stampa l'eccezione per il debug
         }
+        scanner.close();
     }
 }
