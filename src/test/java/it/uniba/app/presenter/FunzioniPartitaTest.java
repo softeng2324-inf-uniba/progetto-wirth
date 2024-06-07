@@ -27,7 +27,7 @@ class FunzioniPartitaTest {
     public void setUp() {
         this.fh = new FunzioniHome();
         this.fh.blocca("/blocca a6");
-        this.fp = new FunzioniPartita(new Tavoliere(fh.getTavolo()));
+        this.fp = new FunzioniPartita(new Tavoliere(fh.getTavoliere()));
     }
 
     @Test

@@ -48,7 +48,7 @@ class FunzioniHomeTest {
         fh.blocca("/blocca a2");
         Tavoliere tavolo = fh.getTavoliere();
         String roccia = new String(Character.toChars(Unicode.ROCCIA));
-        assertEquals(roccia, tavolo.getTavoliere()[1][0].getSfondo(),
+        assertEquals(roccia, tavolo.getTavolo()[1][0].getSfondo(),
         "La cella A2 dovrebbe essere bloccata.");
     }
 
@@ -58,7 +58,7 @@ class FunzioniHomeTest {
         fh.blocca("/blocca a1");
         Tavoliere tavolo = fh.getTavoliere();
         String roccia = new String(Character.toChars(Unicode.ROCCIA));
-        assertNotEquals(roccia, tavolo.getTavoliere()[0][0].getSfondo(),
+        assertNotEquals(roccia, tavolo.getTavolo()[0][0].getSfondo(),
         "La cella A1 non dovrebbe essere bloccata poiché già occupata.");
     }
 
@@ -80,7 +80,7 @@ class FunzioniHomeTest {
         fh.blocca("/blocca c3");
         Tavoliere tavolo = fh.getTavoliere();
         String roccia = new String(Character.toChars(Unicode.ROCCIA));
-        assertNotEquals(roccia, tavolo.getTavoliere()[2][2].getSfondo(),
+        assertNotEquals(roccia, tavolo.getTavolo()[2][2].getSfondo(),
         "La cella C3 non dovrebbe essere bloccata, limite superato.");
     }
 
@@ -101,7 +101,7 @@ class FunzioniHomeTest {
         fh.blocca("/blocca c3");
         Tavoliere tavolo = fh.getTavoliere();
         String roccia = new String(Character.toChars(Unicode.ROCCIA));
-        assertNotEquals(roccia, tavolo.getTavoliere()[2][2].getSfondo(),
+        assertNotEquals(roccia, tavolo.getTavolo()[2][2].getSfondo(),
         "La cella C3 non dovrebbe essere bloccata, bloccherebbe la pedina a1.");
     }
 
