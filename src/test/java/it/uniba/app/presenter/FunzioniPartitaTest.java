@@ -4,9 +4,11 @@ import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.DisplayName;
 
+import java.util.NoSuchElementException;
 import java.util.Scanner;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -56,6 +58,14 @@ class FunzioniPartitaTest {
     }
 
     @Test
+    @DisplayName("Verifichiamo che il metodo chiusura gioco non termini l'esecuzione dopo un input errato")
+    void testAbbandonaErr() {
+        Scanner scanner = new Scanner("err\n");
+        assertThrows(NoSuchElementException.class, () -> fp.abbandona(scanner),
+        "non dovrebbe completare l' esecuzione di chiusuragioco");
+    }
+
+    @Test
     @DisplayName("Verifica che il metodo di stampa del tavolo non sollevi eccezioni")
     void testQualimosse() {
         assertDoesNotThrow(() -> fp.qualimosse(),
@@ -76,6 +86,14 @@ class FunzioniPartitaTest {
         Boolean result = fp.isAvailable(true, new int[]{dim, 0}, new int[]{dim, 1});
         assertTrue(result,
         "La pedina scelta dovrebbe appartenere al giocatore");
+    }
+
+    @Test
+    @DisplayName("Verifichiamo se una mossa è disponibile con una pedina appartenente al giocatore")
+    void testIsAvailableErr() {
+        Boolean result = fp.isAvailable(true, new int[]{dim, 0}, new int[]{dim + 1, dim + 1});
+        assertFalse(result,
+        "non dovrebbe rendere possibile una mossa verso una cella inesistente");
     }
 
     @Test

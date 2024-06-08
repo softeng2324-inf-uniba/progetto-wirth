@@ -99,6 +99,8 @@ public int convertLettersToNumber(final String letters) {
             result += letter - 'A';
         } else if (letter >= 'a' && letter <= 'g') {
             result += letter - 'a';
+        } else {
+          result = -1;
         }
     }
     return result;
