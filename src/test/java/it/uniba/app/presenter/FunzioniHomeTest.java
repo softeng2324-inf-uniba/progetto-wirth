@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -13,6 +14,7 @@ import org.junit.jupiter.api.Test;
 import it.uniba.app.model.Tavoliere;
 import it.uniba.app.model.Unicode;
 
+import java.util.NoSuchElementException;
 import java.util.Scanner;
 
 /**
@@ -60,6 +62,13 @@ class FunzioniHomeTest {
         String roccia = new String(Character.toChars(Unicode.ROCCIA));
         assertNotEquals(roccia, tavolo.getTavolo()[0][0].getSfondo(),
         "La cella A1 non dovrebbe essere bloccata poiché già occupata.");
+    }
+
+    @Test
+    @DisplayName("Verifichiamo che non sia possibile bloccare una cella Inesistente")
+    void  testBloccaCellaInesistente() {
+        assertThrows(ArrayIndexOutOfBoundsException.class, () -> fh.blocca("/blocca j9"),
+        "dovrebbe lanciare un eccezione, non è possibile localizzare una cella inesistente");
     }
 
     // test numero blocchi massimo 9
@@ -121,5 +130,13 @@ class FunzioniHomeTest {
         Boolean exit = fh.chiusuragioco(scanner);
         assertTrue(exit,
         "Il programma non dovrebbe chiudersi dopo la conferma");
+    }
+
+    @Test
+    @DisplayName("Verifichiamo che il metodo chiusura gioco non termini l'esecuzione dopo un input errato")
+    void testChiusuraGiocoErr() {
+        Scanner scanner = new Scanner("err\n");
+        assertThrows(NoSuchElementException.class, () -> fh.chiusuragioco(scanner),
+        "non dovrebbe completare l' esecuzione di chiusuragioco");
     }
 }

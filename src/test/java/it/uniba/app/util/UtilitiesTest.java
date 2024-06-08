@@ -65,4 +65,11 @@ class UtilitiesTest {
         assertEquals(0, util.convertLettersToNumber("A"),
         "il carattere a dovrebbe far restituire 0 alla funzione");
     }
+
+    @Test
+    @DisplayName("Verifichiamo che la funzione convertLettersToNumber Non possa restituire valori superiori a G")
+    void convertLettersToNumberErrTest() {
+        assertEquals(-1, util.convertLettersToNumber("H"),
+        "il carattere non dovrebbe restituire valori consentiti");
+    }
 }
