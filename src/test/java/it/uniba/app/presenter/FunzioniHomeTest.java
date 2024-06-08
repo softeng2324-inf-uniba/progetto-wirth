@@ -110,7 +110,8 @@ class FunzioniHomeTest {
     void testChiusuraGiocoSi() {
         Scanner scanner = new Scanner("si\n");
         Boolean exit = fh.chiusuragioco(scanner);
-        assertFalse(exit, "Il programma si dovrebbe chiudere dopo la conferma");
+        assertFalse(exit,
+        "Il programma si dovrebbe chiudere dopo la conferma");
     }
 
     @Test
@@ -118,6 +119,7 @@ class FunzioniHomeTest {
     void testChiusuraGiocoNo() {
         Scanner scanner = new Scanner("no\n");
         Boolean exit = fh.chiusuragioco(scanner);
-        assertTrue(exit, "Il programma non dovrebbe chiudersi dopo la conferma");
+        assertTrue(exit,
+        "Il programma non dovrebbe chiudersi dopo la conferma");
     }
 }
