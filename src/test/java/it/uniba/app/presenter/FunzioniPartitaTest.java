@@ -42,7 +42,8 @@ class FunzioniPartitaTest {
     void testAbbandonaSi() {
         Scanner scanner = new Scanner("si\n");
         Boolean abbandona = fp.abbandona(scanner);
-        assertFalse(abbandona, "dovrebbe abbandonare la partita dopo la conferma");
+        assertFalse(abbandona,
+        "dovrebbe abbandonare la partita dopo la conferma");
     }
 
     @Test
@@ -50,7 +51,8 @@ class FunzioniPartitaTest {
     void testAbbandonaNo() {
         Scanner scanner = new Scanner("no\n");
         Boolean abbandona = fp.abbandona(scanner);
-        assertTrue(abbandona, "non dovrebbe abbandonare la partita dopo la conferma");
+        assertTrue(abbandona,
+        "non dovrebbe abbandonare la partita dopo la conferma");
     }
 
     @Test
@@ -64,28 +66,32 @@ class FunzioniPartitaTest {
     @DisplayName("Verifichiamo se una mossa è disponibile con una pedina non appartenente al giocatore")
     void testIsAvailableNo() {
         Boolean result = fp.isAvailable(true, new int[]{0, 0}, new int[]{1, 1});
-        assertFalse(result, "La pedina scelta non dovrebbe appartenere al giocatore");
+        assertFalse(result,
+        "La pedina scelta non dovrebbe appartenere al giocatore");
     }
 
     @Test
     @DisplayName("Verifichiamo se una mossa è disponibile con una pedina appartenente al giocatore")
     void testIsAvailableSi() {
         Boolean result = fp.isAvailable(true, new int[]{dim, 0}, new int[]{dim, 1});
-        assertTrue(result, "La pedina scelta dovrebbe appartenere al giocatore");
+        assertTrue(result,
+        "La pedina scelta dovrebbe appartenere al giocatore");
     }
 
     @Test
     @DisplayName("Verifichiamo se una mossa non è disponibile da una pedina verso un blocco")
     void testIsAvailableBlocco() {
         Boolean result = fp.isAvailable(true, new int[]{dim, 0}, new int[]{dim - 1, 0});
-        assertFalse(result, "Non puoi fare una mossa verso un blocco");
+        assertFalse(result,
+        "Non puoi fare una mossa verso un blocco");
     }
 
     @Test
     @DisplayName("Verifichiamo se una mossa non è disponibile per una mossa troppo lontana")
     void testIsAvailableIrraggiungibile() {
         Boolean result = fp.isAvailable(true, new int[]{dim, 0}, new int[]{dim, dim});
-        assertFalse(result, "La mossa non dovrebbe essere possibile, troppo lontana");
+        assertFalse(result,
+        "La mossa non dovrebbe essere possibile, troppo lontana");
     }
 
     @Test
