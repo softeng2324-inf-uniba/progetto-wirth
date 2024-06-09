@@ -140,7 +140,7 @@ public class FunzioniPartita {
           for (int k = i - 2; k <= i + 2; k++) {
             for (int l = j - 2; l <= j + 2; l++) {
               if ((k >= 0 && k < Tavoliere.DIMENSION && l >= 0 && l < Tavoliere.DIMENSION)
-                  && !tavolo.isAdiacente(i, j, k, l)) {
+                  && !util.isAdiacente(i, j, k, l)) {
                 if (!t.getTavolo()[k][l].getStato()) {
                   t.getTavolo()[k][l].setStato(true);
                   t.getTavolo()[k][l].setSfondo(new String(Character.toChars(Unicode.ARANCIONE)));
@@ -204,7 +204,7 @@ public class FunzioniPartita {
     Mossa m = new Mossa(this.turno);
     m.tokenGen(input, this.util);
     if (isAvailable(m.getGiocatore(), m.getStart(), m.getFinish())) {
-      if (this.tavolo.isAdiacente(m.getStart()[0], m.getStart()[1], m.getFinish()[0], m.getFinish()[1])) {
+      if (util.isAdiacente(m.getStart()[0], m.getStart()[1], m.getFinish()[0], m.getFinish()[1])) {
         clona(m.getGiocatore(), m.getFinish());
       } else {
         sposta(m.getGiocatore(), m.getStart(), m.getFinish());

@@ -105,23 +105,4 @@ public class Tavoliere {
         return tavolo.clone();
     }
 
-    /**
-     * Funzione che restituisce true se e solo se cella2 è adiacente a cella1.
-     * @param i righe cella1.
-     * @param j colonne cella1.
-     * @param k righe cella2.
-     * @param l colonne cella2.
-     * @return true se la cella kl è adiacente alla cella ij.
-     */
-    public final boolean isAdiacente(final int i, final int j, final int k, final int l) {
-        Boolean b = false;
-        for (int x = i - 1; x <= i + 1; x++) {
-            for (int y = j - 1; y <= j + 1; y++) {
-                if (x == k && y == l) {
-                    b = true;
-                }
-            }
-        }
-        return b;
-    }
 }
