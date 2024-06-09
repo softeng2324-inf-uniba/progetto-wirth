@@ -8,6 +8,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import it.uniba.app.model.Tavoliere;
 import it.uniba.app.model.Unicode;
 import it.uniba.app.presenter.FunzioniHome;
 
@@ -78,14 +79,14 @@ class UtilitiesTest {
     @Test
     @DisplayName("Verifichiamo il corretto funzionamento di IsAdiacente (True)")
     void isAdiacenteTestSi() {
-        assertTrue(util.isAdiacente(1,1,2,2),
+        assertTrue(util.isAdiacente(1, 1, 2, 2),
         "La funzione dovrebbe restituire True");
     }
 
     @Test
     @DisplayName("Verifichiamo il corretto funzionamento di IsAdiacente (True)")
     void isAdiacenteTestNo() {
-        assertFalse(util.isAdiacente(1,1,3,3),
+        assertFalse(util.isAdiacente(1, 1, Tavoliere.DIMENSION, Tavoliere.DIMENSION),
         "La funzione dovrebbe restituire False");
     }
 }
