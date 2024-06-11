@@ -17,7 +17,9 @@
   - [4 - SYSTEM  DESIGN](#4---system--design)
     - [- DIAGRAMMA DEI PACKAGE DELLO STILE](#--diagramma-dei-package-dello-stile)
   - [5 - OO DESIGN](#5---oo-design)
+    - [5.1 - DECISIONI IN RIFERIMENTI AI PRINCIPI DI OO DESIGN](#51---decisioni-in-riferimenti-ai-principi-di-oo-design)
   - [6 - RIEPILOGO DEI TEST](#6---riepilogo-dei-test)
+    - [NUMERI](#numeri)
   - [7 - MANUALE UTENTE](#7---manuale-utente)
     - [Componenti del Gioco](#componenti-del-gioco)
     - [Regole del Gioco](#regole-del-gioco)
@@ -249,8 +251,22 @@ Successivamente abbiamo rappresentato i **diagrammi di sequenza per le user stor
 ![Diagramma di sequenza iniziapartita](./img/diagramma_sequenza_nuova_partita.png)
 ![Diagramma di sequenza tempo](./img/diagramma_sequenza_tempo.png)
 
+### 5.1 - DECISIONI IN RIFERIMENTI AI PRINCIPI DI OO DESIGN
+
+Per gestire il programma sono stati adottati diversi principi, ad esempio per poter visualizzare il tavolo prima ancora di poter entrare in partita, qualsiasi tavolo creato per "giocare" è una copia del **Prototype**.
+
+Per semplificare il codice e renderlo più leggero, per quanto riguarda le pedine gestite all'interno di una matrice di celle, viene adottato il principio **Flyweight** che permette di memorizzare questi oggetti a grana fine dentro un oggetto Tavoliere.
+
+Anche grazie allo stile architetturale adottato, gli utenti hanno un accesso agli oggetti secondo il principio di **Proxy** dove è possibile chiamare degli oggetti **Model** dalle **View** passando da delle chiamate controllate dalle classi **Presenter**.
+
+Per gestire il comportamento delle celle durante la partita (ovvero quali accessibili e quali no), abbiamo deciso di adottare il principio di **State**, dove viene salvato un oggetto Booleano all'interno delle celle che ne memorizza lo stato.
+
+Infine si è deciso, in particolare per il metodo **qualimosse**, dove era necessario catturare e modificare l'oggetto **Tavoliere** per poter visualizzare le "mosse" accessibili, abbiamo adottato il principio di **Memento**, dove senza violarne l'incapsulamento di quest'ultimo viene creata una copia che alla fine verrà visualizzata.
+
+
+
 ## 6 - RIEPILOGO DEI TEST
-I test sviluppati tramite JUnit rispettano i criteri fondamentali del Black-Box testing, in altri termini un testing funzionale. Di fatti tutte le classi test sono state create al termine del processo di sviluppo, quindi conoscendo a priori l'implementazione e le specifiche.
+I test sviluppati tramite **JUnit** rispettano i criteri fondamentali del **Black-Box testing**, in altri termini un testing funzionale. Di fatti tutte le classi test sono state create al termine del processo di sviluppo, quindi conoscendo a priori l'implementazione e le specifiche.
 
 I test riguardano le principali funzionalità proposte dalla soluzione presentata. Tali funzionalità sono state verificate grazie all'implementazione di precisi casi di test collocati all'interno delle rispettive classi di test in java create appositamente.
 
@@ -260,10 +276,10 @@ Avendo seguito il criterio Black-Box è risultato necessario identificare delle 
 - Un input non appartenente al dominio dell'input richiesto (Il quale viene rigettato dal software che continua la sua esecuzione senza alcuna ripercussione)
 
 
-Tutti i test sono presenti al seguente percorso
+Tutti i test sono presenti al seguente percorso:
 >progetto-wirth/src/test/java/it/uniba/app/
 
-I test sono così suddivisi
+I test sono così suddivisi:
 ```plaintext
 |-test/java/it/uniba/app/
 |-- AppTest.java
@@ -274,13 +290,13 @@ I test sono così suddivisi
 |   |    |-- UtilitiesTest.java
 ```
 
-NUMERI
+### NUMERI
 
-10 in FunzioniHomeTest
+**10** in FunzioniHomeTest
 
-13 in FunzioniPartitaTest
+**13** in FunzioniPartitaTest
 
-6 in UtilitiesTest
+**6** in UtilitiesTest
 
 
 ## 7 - MANUALE UTENTE
