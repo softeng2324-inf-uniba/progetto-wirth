@@ -11,9 +11,13 @@
     - [3.1 - REQUISITI FUNZIONALI](#31---requisiti-funzionali)
       - [**Schermata di Avvio:**](#schermata-di-avvio)
       - [**Interfaccia di gioco**](#interfaccia-di-gioco)
-      - [**Controlli di gioco**](#controlli-di-gioco)
+      - [**Controlli e funzionalità di gioco**](#controlli-e-funzionalità-di-gioco)
       - [**Fine del gioco**](#fine-del-gioco)
     - [3.2 - REQUISITI NON FUNZIONALI](#32---requisiti-non-funzionali)
+  - [4 - SYSTEM  DESIGN](#4---system--design)
+    - [- DIAGRAMMA DEI PACKAGE DELLO STILE](#--diagramma-dei-package-dello-stile)
+  - [5 - OO DESIGN](#5---oo-design)
+  - [6 - RIEPILOGO DEI TEST](#6---riepilogo-dei-test)
   - [7 - MANUALE UTENTE](#7---manuale-utente)
     - [Componenti del Gioco](#componenti-del-gioco)
     - [Regole del Gioco](#regole-del-gioco)
@@ -21,8 +25,11 @@
       - [Turno di Gioco](#turno-di-gioco)
       - [Fine del Gioco](#fine-del-gioco-1)
     - [Comandi del Gioco](#comandi-del-gioco)
+  - [8 - PROCESSO DI SVILUPPO E ORGANIZZAZIONE DEL LAVORO](#8---processo-di-sviluppo-e-organizzazione-del-lavoro)
   - [9 - ANALISI RETROSPETTIVA](#9---analisi-retrospettiva)
     - [9.1 - SPRINT 0](#91---sprint-0)
+    - [9.2 - SPRINT 1](#92---sprint-1)
+  - [CREDITS](#credits)
 
   
 
@@ -40,9 +47,9 @@ L'implementazione verrà realizzata interamente in linguaggio Java, utilizzando 
 
   
 
-Di seguito il modello realizzato attraverso diagrammi UML per rappresentare il dominio di ATAXX.
+Di seguito il modello realizzato attraverso diagrammi UML per rappresentare il dominio con prospettiva concettuale di ATAXX.
 
-  
+
 
 ![modello di dominio](./img/modello_dominio.png)
 
@@ -74,13 +81,19 @@ Di seguito il modello realizzato attraverso diagrammi UML per rappresentare il d
 
 - Il Sistema permette di visualizzare attraverso il comando **/tavoliere** la posizione delle pedine sul tavoliere in formato **UNICODE**. In caso la partita non dovesse essere iniziata, allora il sistema consiglierà il comando **/gioca**.
 
+
+- A partita non in corso, al comando **/blocca xn**, dove xn sono le coordinate di una casella, la casella xn non è accessibile per le pedine ed è mostrata sul tavoliere con una roccia.
+
+  Non è possibile bloccare:
+> - le caselle di partenza del gioco;
+>- tutte le caselle adiacenti a una casella di partenza del gioco, rendendo impossibile la mossa di espansione di una pedina a inizio gioco;
+  >- tutte le caselle a distanza 2 da una casella di partenza del gioco, rendendo impossibile la mossa di salto di una pedina a inizio gioco Non è possibile bloccare più di 9 caselle.
   
 
-#### **Controlli di gioco**
+#### **Controlli e funzionalità di gioco**
 
 - Il Sistema è progettato in modo tale da riuscire a controllare ogni mossa effettuata dall'utente e far si che rispetti le regole del gioco. In caso di mossa sbagliata, verrà visualizzato un messaggio di errore a schermo.
 
-  
 
 - Al momento della selezione di una pedina, verranno mostrate tutte le possibili mosse effettuabili digitando il comando **/qualimosse**. In caso la partita non dovesse essere iniziata, allora il sistema consiglierà il comando **/gioca**.
 
@@ -90,23 +103,34 @@ Di seguito il modello realizzato attraverso diagrammi UML per rappresentare il d
 
 >- In rosa quelle che sono raggiungibili con mosse di tipo a) o b).
 
-  
 
 ![tavoliere con mosse](./img/tavoliere_mosse.png)
 
+- Un giocatore può spostare una nuova pedina in una casella **adiancente** a una propria pedina attraverso una notazione algebrica del tipo: **a1-a2**, dove a1 è la casella di partenza e a2 è quella adiacente.
   
+- Un giocatore può anche spostare una propria pedina saltando una casella adiacente attraverso una notazione algebrica del tipo: **a1-a3**, dove a1 è la casella di partenza e a3 è quella di arrivo.
+  
+  La casella di arrivo deve essere libera e non deve essere adiacente alla casella originaria. 
+  La casella saltata può anche essere occupata da una propria pedina o da una pedina avversaria.
+
+- Un giocatore può anche **catturare** una pedina avversaria come effetto di una mossa. Se al termine di una mossa vi sono pedine avversarie adiacenti alla casella di arrivo, sia per la mossa di espansione che di spostamento, queste vengono catturate cambiando di colore. 
+
+- Un giocatore può visualizzare lo storico delle mosse effettuate attraverso il comando **/mossa**, in notazione algebrica del tipo **a2-a3 (R); 2. g4-g5 (B);**
+
+- Se un giocatore è impossibilitato a muoversi, ossia non riesce a muovere nessuna pedina del proprio colore, l'app passa il turno all'altro giocatore comunicando un messaggio di cambio turno.
+
+- Si può visualizzare il tempo di gioco trascorso dall'inizio della partita con il comando **/tempo**, in formato **ore:minuti:secondi**.
 
 #### **Fine del gioco**
 
 - Il programma effettua l'abbandono della partita se l'utente dopo aver digitato il comando **/abbandona** conferma la sua scelta. Il Sistema comunicherà la vittoria dell'altro giocatore con il numero di pedine a sua disposizione.
 
-Se la conferma è negativa, la partita continuerà regolarmente.
+  Se la conferma è negativa, la partita continuerà regolarmente.
 
-  
 
 - Il programma verrà chiuso se digitato il comando **/esci**, l'utente conferma la sua scelta. Altrimenti, l'esecuzione proseguirà dando la possibilità agli utenti di eseguire tutti i comandi a loro disposizione.
 
-  
+- Il giocatore può visualizzare il fine partita con il **vincitore** (Rosso o Blu) e riporta i punti del Rosso e Blu contando le rispettive pedine. Questo avviene se nessuna pedina può essere mossa perché le caselle del tavoliere sono state tutte riempite. L'app si predispone a ricevere nuovi comandi.
 
 ### 3.2 - REQUISITI NON FUNZIONALI
 
@@ -142,7 +166,7 @@ dove **base** verrà sostituito con il nome del gruppo, ossia **Wirth**.
 
 2.  **Manutenibilità:**
 
-- Il codice del programma è ben strutturato e commentato per facilitare la comprensione e le future modifiche, questo viene garantito dall'uso degli strumenti di analisi statica del codice **Checkstyle** e **PMD**.
+- Il codice del programma e quello relativo ai test sono ben strutturati e commentati per facilitare la comprensione e le future modifiche, questo viene garantito dall'uso degli strumenti di analisi statica del codice **Checkstyle** e **PMD**.
 
 - Necessario quindi che, nel momento del pull di una nuova porzione di codice o della modifica di una porzione precedentemente scritta, non siano registati errori da questi strumenti.
 
@@ -170,7 +194,94 @@ dove **base** verrà sostituito con il nome del gruppo, ossia **Wirth**.
 
 - Necessario quindi che tutte le **Docker Image** siano funzionanti nela loro interezza
 
-  
+## 4 - SYSTEM  DESIGN
+
+
+Abbiamo inizialmente duarante lo Sprint 1 partizionato il sistema suddividendo le classi secondo la notazione **ECB (Entity, Control, Boundary)**. 
+
+> - La classe di tipo **Entity** è una classe che deriva dal **"concetto"** del modello di dominio ed è responsabile della persistenza dei dati incapsulati dall’astrazione.
+> - La classe di tipo **Control** è responsabile del flusso di controllo della user story e contiene la logica dell'applicazione.
+>-  La classe di tipo **Boundary** invece, è responsabile della comunicazione con un attore. Rappresenta un’interfaccia con l’ambiente esterno, come per esempio le interfacce utente, ossia il menu o i dialoghi nel nostro caso.
+
+Durante lo sprint applicando lo stile architetturale Model View Presenter (che melgio si adatta alla prima versione in ECB)
+
+Per prima cosa abbiamo identificato i maggiori componenti del sistema e abbiamo stabilito le relazioni tra essi. Di seguito allegati **diagrammi dei package e i diagrammi dei componenti**. 
+
+
+### - DIAGRAMMA DEI PACKAGE DELLO STILE
+
+Abbiamo realizzato il diagramma che rappresenta tutti i package del sistema, utilizzando lo stile architetturale **Model-View-Presenter (MVP)**, uno stile che suddivide l'architettura del software il tre sottosistemi. 
+> **Model** Include oggetti che rappresentano il dominio dell'applicazione o metodi per accedere ai dati, nel nostro caso le classi **Cella, Mossa, Pedina, Tavoliere ecc..**
+> 
+> **View** permette la rappresentazione visuale dei dati, infatti al suo interno sono presenti le classi che interagiscono con l'utente, come **Home e Partita**.
+> 
+> **Presenter** riceve le azioni dell'utente da View e le modifiche sugli oggetti da parte di Model. 
+
+Questa implementazione è strutturata in modo tale che Model e View non comunichino fra di loro, ma solo con Presenter.
+Abbiamo inserito anche il pacchetto **Utilities**, che contiene al suo interno metodi utilizzabili dalle altre classi.
+
+![Diagramma dei package](./img/diagramma_dei_package.png)
+
+## 5 - OO DESIGN
+
+Di seguito allegati i **diagrammi delle classi con prospettiva software** che descrivono il tipo degli oggetti che fanno parte di un sistema e le varie tipologie di relazioni statiche fra di essi. In particolar modo, al fine di migliorare la leggibilità e la comprensione di quando i seguenti diagrammi mostrano, verrano presentati una serie di diagrammi ognuno facente riferimento ad una specifica user story.
+
+
+
+![Diagramma delle classi abbandona](./img/abbandona.png)
+
+![Diagramma delle classi gioca](./img/gioca.png)
+
+![Diagramma delle classi tempo](./img/movimenti.png)
+
+![Diagramma delle classi movimenti](./img/qualimosse.png)
+
+![Diagramma delle classi qualimosse](./img/tempo.png)
+
+
+Successivamente abbiamo rappresentato i **diagrammi di sequenza per le user story** considerate più importanti, che mostrano l’interazione tra oggetti con enfasi sulla sequenza dei messaggi e documenta, dal punto di vista del software, il comportamento di un gruppo di oggetti che realizzano un singolo scenario di utilizzo del sistema.
+
+![Diagramma di sequenza clona](./img/diagramma_di_sequenza_clona.png)
+![Diagramma di sequenza cattura](./img/diagramma_sequenza_cattura.png)
+![Diagramma di sequenza sposta](./img/diagramma_sequenza_sposta.png)
+![Diagramma di sequenza abbandona](./img/diagramma_sequenza_abbandona.png)
+![Diagramma di sequenza qualimosse](./img/diagramma_sequenza_qualimosse.png)
+![Diagramma di sequenza iniziapartita](./img/diagramma_sequenza_nuova_partita.png)
+![Diagramma di sequenza tempo](./img/diagramma_sequenza_tempo.png)
+
+## 6 - RIEPILOGO DEI TEST
+I test sviluppati tramite JUnit rispettano i criteri fondamentali del Black-Box testing, in altri termini un testing funzionale. Di fatti tutte le classi test sono state create al termine del processo di sviluppo, quindi conoscendo a priori l'implementazione e le specifiche.
+
+I test riguardano le principali funzionalità proposte dalla soluzione presentata. Tali funzionalità sono state verificate grazie all'implementazione di precisi casi di test collocati all'interno delle rispettive classi di test in java create appositamente.
+
+Avendo seguito il criterio Black-Box è risultato necessario identificare delle vere e proprie "Classi" di dati sui quali applicare i test. Queste includono in linea generale:
+- Un input corretto (Per cui il metodo / la funzione non ritornerebbe alcun errore)
+- Un input errato (Il quale genera una risposta di rigetto da parte della soluzione)
+- Un input non appartenente al dominio dell'input richiesto (Il quale viene rigettato dal software che continua la sua esecuzione senza alcuna ripercussione)
+
+
+Tutti i test sono presenti al seguente percorso
+>progetto-wirth/src/test/java/it/uniba/app/
+
+I test sono così suddivisi
+```plaintext
+|-test/java/it/uniba/app/
+|-- AppTest.java
+|-- presenter/
+|   |    |-- FunzioniHomeTest.java
+|   |    |-- FunzioniPartitaTest.java
+|-- util/
+|   |    |-- UtilitiesTest.java
+```
+
+NUMERI
+
+10 in FunzioniHomeTest
+
+13 in FunzioniPartitaTest
+
+6 in UtilitiesTest
+
 
 ## 7 - MANUALE UTENTE
 
@@ -244,9 +355,48 @@ I comandi utili allo svolgimento della partita, oltre che quelli che permettono 
 
 - /Abbandona - Se si conferma, il giocatore esce dalla partita.
 
+- /Tempo - Viene visualizzato il tempo trascorso dall'inizio della partita
+
+- /Mosse - Viene visualizzata la lista delle mosse effettuate nel corso della partita -- Formato -> 1. A2-A3 (B)
+
+- /blocca (cella) - Viene resa inutilizzabile la cella indicata e verrà visualizzata l'emoji di una roccia
+
+- (cella)-(cella) - Viene effettuata la mossa indicata (Clonazione - Spostamento)
+
 - /Esci - Dopo aver chiesto conferma, se è positiva l'app si chiude. Altrimenti continua.
 
+
+
+## 8 - PROCESSO DI SVILUPPO E ORGANIZZAZIONE DEL LAVORO
+
+Il progetto è stato diviso in 3 principali **Sprint** (**Sprint 0, Sprint 1 e Sprint 2**).
+
+- Nel primo, ossia lo **Sprint 0**, abbiamo impostato il repository di GitHub secondo le direttive impartite dalla traccia. 
+Dopo aver creato la **Milestone**, abbiamo definito la **Project Board** con i 5 stati delle issue, assegnate ad almeno un componente del team.
+Abbiamo anche inserito le immagini di documentazione relativa al nostro repository e abbiamo aggiornato tutti i documenti già presenti.
+
+- Nello **Sprint 1**, come prima cosa abbiamo corretto gli errori dello Sprint precedente. Successivamente abbiamo abbozzato la relazione tecnica nel file **Report.md** aggiornandola alle nuove aggiunte nel sistema.
   
+  Poi abbiamo implementato le prime **user story** , come **/help**, **/gioca**, **/vuoto**, **/tavoliere**, **/qualimosse**, **/abbandona**, **/esci**.
+  Ogni classe è stata etichettata da JavaDoc che specificano il tipo **ECB** (**Entity**, **Control**, **Boundary**) se applicabile, e riassume la responsabilità della classe.
+
+
+- Infine nello **Sprint 2**, ossia l'ultimo Sprint, abbiamo prima di tutto corretto gli errori dello Sprint precedente creando issue apposite; Poi abbiamo completato la **relazione tecnica**, aggiornando le sezioni con le ultime modifiche e le ultime aggiunte a livello implementativo. Abbiamo applicato i principi di **OO design** e abbiamo adattato il sistema in funzione dei criteri di **System Design**.
+  
+    Abbiamo introdotto nuove user story, come: 
+  - giocare una nuova pedina in una casella adiacente a una propria pedina;
+  - spostare una propria pedina saltando una casella adiacente;
+  - catturare una pedina avversaria come effetto di una mossa **( /cattura )**;
+  - mostrare le mosse giocate;
+  - passare il turno per impossibilità di movimento;
+  - visualizzare il fine partita con il vincitore e i punti segnati;
+  - mostrare il tempo di gioco **( /timer )**;
+  - voglio impostare caselle non accessibili **( /blocca )**.
+
+Come richiesto, abbiamo suddiviso i compiti in egual maniera, in modo da poter lavorare a delle issue sia singolarmente ma anche in coppia. 
+In questo modo siamo riusciti a partizionare la mole di lavoro e poter essere rapidi ma allo stesso tempo precisi. Ovviamente abbiamo effettuato dei meeting per prendere delle decisioni riguardanti la struttura del nostro progetto a livello software per poter implementare le funzionalità in maniera ottimale. Abbiamo lavorato in presenza tutti insieme quando possibile, in alternativa abbiamo effettuato delle video-call.
+
+
 
 ## 9 - ANALISI RETROSPETTIVA
 
@@ -261,3 +411,17 @@ Un sunto del risultato dello Sprint 0 è visibile nella lavagna strutturata alle
   
 
 ![Lavagna analisi retrospettiva](./img/analisi_retrospettiva.png)
+
+### 9.2 - SPRINT 1
+
+Una volta pubblicato l'esito dello Sprint 1, abbiamo effettuato un meeting retrospettivo nel quale abbiamo discusso di tutti quelli che sono stati gli errori ma anche i punti di forza del nostro operato per l'ultimo Sprint. Questo ci ha permesso di raggiungere delle conclusioni e dei suggerimenti che ci serviranno per rendere il gruppo ancora più coeso ed efficiente al fine di poter sfruttare al massimo le potenzialità di ogni membro e poter operare al meglio nello Sprint 2. 
+
+Di seguito un immagine della lavagna strutturata in cui abbiamo riassunto il risultato dello Sprint 1.
+
+![Lavagna analisi retrospettiva 1](./img/analisi_retrospettiva1.png)
+
+## CREDITS
+
+**Tommaso Simini - Dario Ungaro - Andrea Patruno - Marco Traetta**
+
+Dipartimento di Informatica, Corso Informatica M-Z.
