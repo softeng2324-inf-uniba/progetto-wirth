@@ -57,6 +57,7 @@ public class Cella {
 
     /**
      * Metodo set che imposta la pedina.
+     * @param p pedina da impostare
      */
     public void setPed(final Pedina p) {
         if (p == null) {
@@ -70,6 +71,7 @@ public class Cella {
 
     /**
      * Metodo set che imposta lo sfondo.
+     * @param sf sfondo da impostare
      */
     public void setSfondo(final String sf) {
         this.sfondo = sf;
@@ -78,6 +80,7 @@ public class Cella {
 
     /**
      * Metodo set che imposta lo stato.
+     * @param s stato da impostare
      */
     public void setStato(final Boolean s) {
         this.stato = s;

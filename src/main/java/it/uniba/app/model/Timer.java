@@ -12,7 +12,7 @@ public class Timer implements Runnable {
 
 
     /**
-     * Chiamiamo L'Override sul metodo run() dell'interfaccia Runnable,
+     * Override sul metodo run() dell'interfaccia Runnable,
      * per poter rendere questa classe un thread.
      */
     @Override

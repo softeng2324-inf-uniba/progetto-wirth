@@ -60,6 +60,7 @@ public class FunzioniHome {
     /**
      * Metodo per poter chiudere il gioco in maniera corretta.
      * Viene eseguito dopo aver digitato /esci.
+     * @param scanner scanner di input per conferma/rifiuto.
      */
     public Boolean chiusuragioco(final Scanner scanner) {
         System.out.println("Sei sicuro di voler uscire dal gioco? (si/no)");
