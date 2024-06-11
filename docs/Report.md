@@ -9,17 +9,17 @@
   - [2 - MODELLO DI DOMINIO](#2---modello-di-dominio)
   - [3 - REQUISITI SPECIFICI](#3---requisiti-specifici)
     - [3.1 - REQUISITI FUNZIONALI](#31---requisiti-funzionali)
-      - [**Schermata di Avvio:**](#schermata-di-avvio)
-      - [**Interfaccia di gioco**](#interfaccia-di-gioco)
-      - [**Controlli e funzionalità di gioco**](#controlli-e-funzionalità-di-gioco)
-      - [**Fine del gioco**](#fine-del-gioco)
+      - [Schermata di Avvio:](#schermata-di-avvio)
+      - [Interfaccia di gioco](#interfaccia-di-gioco)
+      - [Controlli e funzionalità di gioco](#controlli-e-funzionalità-di-gioco)
+      - [Fine del gioco](#fine-del-gioco)
     - [3.2 - REQUISITI NON FUNZIONALI](#32---requisiti-non-funzionali)
-  - [4 - SYSTEM  DESIGN](#4---system--design)
-    - [- DIAGRAMMA DEI PACKAGE DELLO STILE](#--diagramma-dei-package-dello-stile)
+  - [4 - SYSTEM  DESIGN](#4---system-design)
+    - [4.1 - DIAGRAMMA DEI PACKAGE](#41---diagramma-dei-package)
   - [5 - OO DESIGN](#5---oo-design)
     - [5.1 - DECISIONI IN RIFERIMENTI AI PRINCIPI DI OO DESIGN](#51---decisioni-in-riferimenti-ai-principi-di-oo-design)
   - [6 - RIEPILOGO DEI TEST](#6---riepilogo-dei-test)
-    - [NUMERI](#numeri)
+    - [Casi di test](#casi-di-test)
   - [7 - MANUALE UTENTE](#7---manuale-utente)
     - [Componenti del Gioco](#componenti-del-gioco)
     - [Regole del Gioco](#regole-del-gioco)
@@ -49,7 +49,7 @@ L'implementazione verrà realizzata interamente in linguaggio Java, utilizzando 
 
   
 
-Di seguito il modello realizzato attraverso diagrammi UML per rappresentare il dominio con prospettiva concettuale di ATAXX.
+Di seguito viene allegato il modello realizzato attraverso la notazione UML per rappresentare il dominio con prospettiva concettuale di ATAXX.
 
 
 
@@ -73,7 +73,6 @@ Di seguito il modello realizzato attraverso diagrammi UML per rappresentare il d
 
 - All'inizio di ogni partita, l'utente visualizzerà la griglia di gioco 7x7 con le pedine in posizione iniziale in formato **UNICODE**, come visualizzato in figura.
 
--
 
 ![tavoliere con pedine](./img/tavoliere_pedine.png)
 
@@ -94,10 +93,11 @@ Di seguito il modello realizzato attraverso diagrammi UML per rappresentare il d
 
 #### **Controlli e funzionalità di gioco**
 
-- Il Sistema è progettato in modo tale da riuscire a controllare ogni mossa effettuata dall'utente e far si che rispetti le regole del gioco. In caso di mossa sbagliata, verrà visualizzato un messaggio di errore a schermo.
+- Il Sistema è progettato in modo tale da riuscire a controllare ogni mossa effettuata dall'utente e far si che rispetti le regole del gioco. Nel caso in cui venga inserita una mossa non valida, verrà visualizzato un messaggio di errore a schermo.
 
 
-- Al momento della selezione di una pedina, verranno mostrate tutte le possibili mosse effettuabili digitando il comando **/qualimosse**. In caso la partita non dovesse essere iniziata, allora il sistema consiglierà il comando **/gioca**.
+- Digitando il comando **/qualimosse** il programma stamperà un tavoliere contenente le mosse effettuabili dal giocatore che ha digitato il comando.
+Le mosse possibili saranno così visualizzate
 
 > - Verranno visualizzate in giallo le caselle raggiungibili con mosse che generano una nuova pedina.
 
@@ -105,19 +105,21 @@ Di seguito il modello realizzato attraverso diagrammi UML per rappresentare il d
 
 >- In rosa quelle che sono raggiungibili con mosse di tipo a) o b).
 
+ In caso la partita non dovesse essere iniziata, allora il sistema consiglierà il comando **/gioca**
+
 
 ![tavoliere con mosse](./img/tavoliere_mosse.png)
 
-- Un giocatore può spostare una nuova pedina in una casella **adiancente** a una propria pedina attraverso una notazione algebrica del tipo: **a1-a2**, dove a1 è la casella di partenza e a2 è quella adiacente.
+- Un giocatore può **clonare** una sua pedina in una casella **adiancente** a quella di partenza attraverso una notazione algebrica del tipo: **a1-a2**, dove a1 è la casella di partenza e a2 è quella di arrivo (adiacente).
   
-- Un giocatore può anche spostare una propria pedina saltando una casella adiacente attraverso una notazione algebrica del tipo: **a1-a3**, dove a1 è la casella di partenza e a3 è quella di arrivo.
+- Un giocatore può anche spostare una propria pedina **saltando** una casella adiacente attraverso una notazione algebrica del tipo: **a1-a3**, dove a1 è la casella di partenza e a3 è quella di arrivo (a distanza 2).
   
   La casella di arrivo deve essere libera e non deve essere adiacente alla casella originaria. 
   La casella saltata può anche essere occupata da una propria pedina o da una pedina avversaria.
 
-- Un giocatore può anche **catturare** una pedina avversaria come effetto di una mossa. Se al termine di una mossa vi sono pedine avversarie adiacenti alla casella di arrivo, sia per la mossa di espansione che di spostamento, queste vengono catturate cambiando di colore. 
+- Un giocatore può anche **catturare** una pedina avversaria come effetto di una mossa. Se al termine di una mossa vi sono pedine avversarie adiacenti alla casella di arrivo, sia per la mossa di clonazione che di spostamento, queste vengono catturate cambiando il loro colore colore. 
 
-- Un giocatore può visualizzare lo storico delle mosse effettuate attraverso il comando **/mossa**, in notazione algebrica del tipo **a2-a3 (R); 2. g4-g5 (B);**
+- Un giocatore può visualizzare lo storico delle mosse effettuate attraverso il comando **/mossa**, in notazione algebrica del tipo **1. a2-a3 (R); 2. g4-g5 (B);**
 
 - Se un giocatore è impossibilitato a muoversi, ossia non riesce a muovere nessuna pedina del proprio colore, l'app passa il turno all'altro giocatore comunicando un messaggio di cambio turno.
 
@@ -154,7 +156,7 @@ Per eseguire il container bisogna prima di tutto eseguire il comando **docker pu
 
 dove **base** verrà sostituito con il nome del gruppo, ossia **Wirth**.
 
-  
+I casi di test programmati devono essere tutti definiti come **PASSED** e lo strumento di analisi statica **PMD** non deve ritornare alcun tipo di eccezione.
   
   
 
@@ -196,7 +198,7 @@ dove **base** verrà sostituito con il nome del gruppo, ossia **Wirth**.
 
 - Necessario quindi che tutte le **Docker Image** siano funzionanti nela loro interezza
 
-## 4 - SYSTEM  DESIGN
+## 4 - SYSTEM DESIGN
 
 
 Abbiamo inizialmente duarante lo Sprint 1 partizionato il sistema suddividendo le classi secondo la notazione **ECB (Entity, Control, Boundary)**. 
@@ -210,7 +212,7 @@ Durante lo sprint applicando lo stile architetturale Model View Presenter (che m
 Per prima cosa abbiamo identificato i maggiori componenti del sistema e abbiamo stabilito le relazioni tra essi. Di seguito allegati **diagrammi dei package e i diagrammi dei componenti**. 
 
 
-### - DIAGRAMMA DEI PACKAGE DELLO STILE
+### 4.1 - DIAGRAMMA DEI PACKAGE
 
 Abbiamo realizzato il diagramma che rappresenta tutti i package del sistema, utilizzando lo stile architetturale **Model-View-Presenter (MVP)**, uno stile che suddivide l'architettura del software il tre sottosistemi. 
 > **Model** Include oggetti che rappresentano il dominio dell'applicazione o metodi per accedere ai dati, nel nostro caso le classi **Cella, Mossa, Pedina, Tavoliere ecc..**
@@ -266,11 +268,16 @@ Infine si è deciso, in particolare per il metodo **qualimosse**, dove era neces
 
 
 ## 6 - RIEPILOGO DEI TEST
-I test sviluppati tramite **JUnit** rispettano i criteri fondamentali del **Black-Box testing**, in altri termini un testing funzionale. Di fatti tutte le classi test sono state create al termine del processo di sviluppo, quindi conoscendo a priori l'implementazione e le specifiche.
+I test sviluppati tramite **JUnit** rispettano i criteri fondamentali del **White-Box testing**, in altri termini un testing unitario. Di fatti tutte le classi test sono state create al termine del processo di sviluppo, quindi conoscendo a priori l'implementazione e le specifiche.
 
-I test riguardano le principali funzionalità proposte dalla soluzione presentata. Tali funzionalità sono state verificate grazie all'implementazione di precisi casi di test collocati all'interno delle rispettive classi di test in java create appositamente.
+I test seguono vari principi secondo i quali possiamo definire il programma come sicuro ed efficiente per ogni utente.
 
-Avendo seguito il criterio Black-Box è risultato necessario identificare delle vere e proprie "Classi" di dati sui quali applicare i test. Queste includono in linea generale:
+Grazie a vari criteri di testing basati su specifiche funzioni del programma:
+- Criteri basati sulle **istruzioni** e sulle loro corrette esecuzioni;
+- Criteri sul corretto **flusso di controllo** dell'applicativo;
+- Criteri sul **flusso di dati** monitorandone la modifica
+
+E' risultato necessario identificare delle vere e proprie "Classi" di dati sui quali applicare i test, ovvero le classi con più logica algoritmica all'interno delle loro istruzioni. Queste includono in linea generale:
 - Un input corretto (Per cui il metodo / la funzione non ritornerebbe alcun errore)
 - Un input errato (Il quale genera una risposta di rigetto da parte della soluzione)
 - Un input non appartenente al dominio dell'input richiesto (Il quale viene rigettato dal software che continua la sua esecuzione senza alcuna ripercussione)
@@ -283,6 +290,8 @@ I test sono così suddivisi:
 ```plaintext
 |-test/java/it/uniba/app/
 |-- AppTest.java
+|-- model/
+|   |    |-- TimerTest.java
 |-- presenter/
 |   |    |-- FunzioniHomeTest.java
 |   |    |-- FunzioniPartitaTest.java
@@ -290,13 +299,15 @@ I test sono così suddivisi:
 |   |    |-- UtilitiesTest.java
 ```
 
-### NUMERI
+### CASI DI TEST
+
+**1** in TimerTest
 
 **10** in FunzioniHomeTest
 
 **13** in FunzioniPartitaTest
 
-**6** in UtilitiesTest
+**8** in UtilitiesTest
 
 
 ## 7 - MANUALE UTENTE
@@ -430,9 +441,9 @@ Un sunto del risultato dello Sprint 0 è visibile nella lavagna strutturata alle
 
 ### 9.2 - SPRINT 1
 
-Una volta pubblicato l'esito dello Sprint 1, abbiamo effettuato un meeting retrospettivo nel quale abbiamo discusso di tutti quelli che sono stati gli errori ma anche i punti di forza del nostro operato per l'ultimo Sprint. Questo ci ha permesso di raggiungere delle conclusioni e dei suggerimenti che ci serviranno per rendere il gruppo ancora più coeso ed efficiente al fine di poter sfruttare al massimo le potenzialità di ogni membro e poter operare al meglio nello Sprint 2. 
+Dopo la pubblicazione dell'esito relativo allo Sprint 1, è stato effettuato un meeting retrospettivo nel quale abbiamo discusso di tutti quelli che sono stati gli errori ma anche i punti di forza del nostro operato. Questo ci ha permesso di  rendere palesi le predisposizioni di ogni membro del gruppo al fine di ottimizzare e rendere più efficiente possibili futuri lavori. 
 
-Di seguito un immagine della lavagna strutturata in cui abbiamo riassunto il risultato dello Sprint 1.
+Di seguito viene allegata un'immagine della lavagna strutturata in cui abbiamo schematizzato il risultato del meeting relativo allo Sprint 1.
 
 ![Lavagna analisi retrospettiva 1](./img/analisi_retrospettiva1.png)
 
