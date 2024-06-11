@@ -63,27 +63,28 @@ Di seguito viene allegato il modello realizzato attraverso la notazione UML per 
 
 #### **Schermata di Avvio:**
 
-- Il sistema permette la visualizzazione all'avvio il menu con tutti i comandi disponibili all'utente attraverso il comando **/help**.
+- Il sistema permette la visualizzazione all'avvio il menu con tutti i comandi disponibili all'utente attraverso il comando **/help** _(ISSUE USER STORY #21)_.
+
 
   
 
-- Digitando il comando **/gioca** , sarà possibile avviare una nuova partita.
+- Digitando il comando **/gioca** , sarà possibile avviare una nuova partita _(ISSUE USER STORY #22)_.
 
 #### **Interfaccia di gioco**
 
-- All'inizio di ogni partita, l'utente visualizzerà la griglia di gioco 7x7 con le pedine in posizione iniziale in formato **UNICODE**, come visualizzato in figura.
+- All'inizio di ogni partita, l'utente visualizzerà la griglia di gioco 7x7 con le pedine in posizione iniziale in formato **UNICODE**, come visualizzato in figura _(ISSUE USER STORY #24)_.
 
 
 ![tavoliere con pedine](./img/tavoliere_pedine.png)
 
-- Attraverso il comando **/vuoto**, sarà possibile visualizzare il tavoliere 7x7 vuoto, con righe numerate e colonne in ordine alfabetico.
+- Attraverso il comando **/vuoto**, sarà possibile visualizzare il tavoliere 7x7 vuoto, con righe numerate e colonne in ordine alfabetico _(ISSUE USER STORY #23)_.
 
   
 
-- Il Sistema permette di visualizzare attraverso il comando **/tavoliere** la posizione delle pedine sul tavoliere in formato **UNICODE**. In caso la partita non dovesse essere iniziata, allora il sistema consiglierà il comando **/gioca**.
+- Il Sistema permette di visualizzare attraverso il comando **/tavoliere** la posizione delle pedine sul tavoliere in formato **UNICODE**. In caso la partita non dovesse essere iniziata, allora il sistema consiglierà il comando **/gioca** _(ISSUE USER STORY #24)_.
 
 
-- A partita non in corso, al comando **/blocca xn**, dove xn sono le coordinate di una casella, la casella xn non è accessibile per le pedine ed è mostrata sul tavoliere con una roccia.
+- A partita non in corso, al comando **/blocca xn**, dove xn sono le coordinate di una casella, la casella xn non è accessibile per le pedine ed è mostrata sul tavoliere con una roccia _(ISSUE USER STORY #94)_.
 
   Non è possibile bloccare:
 > - le caselle di partenza del gioco;
@@ -97,7 +98,7 @@ Di seguito viene allegato il modello realizzato attraverso la notazione UML per 
 
 
 - Digitando il comando **/qualimosse** il programma stamperà un tavoliere contenente le mosse effettuabili dal giocatore che ha digitato il comando.
-Le mosse possibili saranno così visualizzate
+Le mosse possibili saranno così visualizzate _(ISSUE USER STORY #25)_
 
 > - Verranno visualizzate in giallo le caselle raggiungibili con mosse che generano una nuova pedina.
 
@@ -110,31 +111,31 @@ Le mosse possibili saranno così visualizzate
 
 ![tavoliere con mosse](./img/tavoliere_mosse.png)
 
-- Un giocatore può **clonare** una sua pedina in una casella **adiancente** a quella di partenza attraverso una notazione algebrica del tipo: **a1-a2**, dove a1 è la casella di partenza e a2 è quella di arrivo (adiacente).
+- Un giocatore può **clonare** una sua pedina in una casella **adiancente** a quella di partenza attraverso una notazione algebrica del tipo: **a1-a2**, dove a1 è la casella di partenza e a2 è quella di arrivo (adiacente) _(ISSUE USER STORY #86)_.
   
-- Un giocatore può anche spostare una propria pedina **saltando** una casella adiacente attraverso una notazione algebrica del tipo: **a1-a3**, dove a1 è la casella di partenza e a3 è quella di arrivo (a distanza 2).
+- Un giocatore può anche spostare una propria pedina **saltando** una casella adiacente attraverso una notazione algebrica del tipo: **a1-a3**, dove a1 è la casella di partenza e a3 è quella di arrivo (a distanza 2) _(ISSUE USER STORY #87)_.
   
   La casella di arrivo deve essere libera e non deve essere adiacente alla casella originaria. 
   La casella saltata può anche essere occupata da una propria pedina o da una pedina avversaria.
 
-- Un giocatore può anche **catturare** una pedina avversaria come effetto di una mossa. Se al termine di una mossa vi sono pedine avversarie adiacenti alla casella di arrivo, sia per la mossa di clonazione che di spostamento, queste vengono catturate cambiando il loro colore colore. 
+- Un giocatore può anche **catturare** una pedina avversaria come effetto di una mossa. Se al termine di una mossa vi sono pedine avversarie adiacenti alla casella di arrivo, sia per la mossa di clonazione che di spostamento, queste vengono catturate cambiando il loro colore colore _(ISSUE USER STORY #88)_. 
 
-- Un giocatore può visualizzare lo storico delle mosse effettuate attraverso il comando **/mossa**, in notazione algebrica del tipo **1. a2-a3 (R); 2. g4-g5 (B);**
+- Un giocatore può visualizzare lo storico delle mosse effettuate attraverso il comando **/mossa**, in notazione algebrica del tipo **1. a2-a3 (R); 2. g4-g5 (B);** _(ISSUE USER STORY #89)_
 
-- Se un giocatore è impossibilitato a muoversi, ossia non riesce a muovere nessuna pedina del proprio colore, l'app passa il turno all'altro giocatore comunicando un messaggio di cambio turno.
+- Se un giocatore è impossibilitato a muoversi, ossia non riesce a muovere nessuna pedina del proprio colore, l'app passa il turno all'altro giocatore comunicando un messaggio di cambio turno _(ISSUE USER STORY #91)_.
 
-- Si può visualizzare il tempo di gioco trascorso dall'inizio della partita con il comando **/tempo**, in formato **ore:minuti:secondi**.
+- Si può visualizzare il tempo di gioco trascorso dall'inizio della partita con il comando **/tempo**, in formato **ore:minuti:secondi** _(ISSUE USER STORY #93)_.
 
 #### **Fine del gioco**
 
-- Il programma effettua l'abbandono della partita se l'utente dopo aver digitato il comando **/abbandona** conferma la sua scelta. Il Sistema comunicherà la vittoria dell'altro giocatore con il numero di pedine a sua disposizione.
+- Il programma effettua l'abbandono della partita se l'utente dopo aver digitato il comando **/abbandona** conferma la sua scelta. Il Sistema comunicherà la vittoria dell'altro giocatore con il numero di pedine a sua disposizione _(ISSUE USER STORY #26)_. 
 
   Se la conferma è negativa, la partita continuerà regolarmente.
 
 
-- Il programma verrà chiuso se digitato il comando **/esci**, l'utente conferma la sua scelta. Altrimenti, l'esecuzione proseguirà dando la possibilità agli utenti di eseguire tutti i comandi a loro disposizione.
+- Il programma verrà chiuso se digitato il comando **/esci**, l'utente conferma la sua scelta. Altrimenti, l'esecuzione proseguirà dando la possibilità agli utenti di eseguire tutti i comandi a loro disposizione _(ISSUE USER STORY #27)_.
 
-- Il giocatore può visualizzare il fine partita con il **vincitore** (Rosso o Blu) e riporta i punti del Rosso e Blu contando le rispettive pedine. Questo avviene se nessuna pedina può essere mossa perché le caselle del tavoliere sono state tutte riempite. L'app si predispone a ricevere nuovi comandi.
+- Il giocatore può visualizzare il fine partita con il **vincitore** (Rosso o Blu) e riporta i punti del Rosso e Blu contando le rispettive pedine. Questo avviene se nessuna pedina può essere mossa perché le caselle del tavoliere sono state tutte riempite. L'app si predispone a ricevere nuovi comandi _(ISSUE USER STORY #92)_.
 
 ### 3.2 - REQUISITI NON FUNZIONALI
 
