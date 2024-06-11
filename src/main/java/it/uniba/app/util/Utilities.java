@@ -99,7 +99,7 @@ public class Utilities {
           result += letter - 'A';
         } else if (letter >= 'a' && letter <= 'g') {
           result += letter - 'a';
-        } else if (letter < '1' || letter > '7'){
+        } else if (letter < '1' || letter > '7') {
           return -1;
         }
     }
