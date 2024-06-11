@@ -17,6 +17,8 @@ public class Home {
     }
     /**
      * Funzione menu.
+     * @param scanner oggeto per l'imput dell'utente
+     * @param f oggetto di FunzioniHome
      */
     public void menu(final Scanner scanner, final FunzioniHome f) {
         String input = null;

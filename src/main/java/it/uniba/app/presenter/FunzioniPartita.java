@@ -168,7 +168,7 @@ public class FunzioniPartita {
    * @param t
    * @param s
    * @param f
-   * @return
+   * @return valore booleano
    */
   public Boolean isAvailable(final Boolean t, final int[] s, final int[] f) {
     String c = new String(Character.toChars(util.getColoreGiocatore(t)));

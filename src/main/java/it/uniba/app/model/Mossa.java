@@ -26,6 +26,7 @@ public class Mossa {
     /**
      * Metodo di separazione dell' input per poter salvare all'interno degli attributi start e finish.
      * @param input Stringa in input iniziale.
+     * @param util oggetto di classe util in grado di effettuare funzioni ausiliarie.
      */
     public void tokenGen(final String input, final Utilities util) {
         String[]  caselle = input.split("-");

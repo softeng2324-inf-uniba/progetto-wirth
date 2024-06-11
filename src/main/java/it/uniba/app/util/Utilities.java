@@ -61,6 +61,8 @@ public class Utilities {
 
   /**
    * Funzione che ritorna il numero di pedine di chi sta abbandonando la partita.
+   * @param tavolo oggetto di classe Tavoliere
+   * @param b turno del giocatore corrente
    * @return int numero di pedine vinte.
    */
   public final int contaPedine(final Tavoliere tavolo, final boolean b) {
