@@ -228,15 +228,15 @@ Di seguito allegati i **diagrammi delle classi con prospettiva software** che de
 
 
 
-![Diagramma delle classi abbandona](./img/abbandona.png)
+![Diagramma delle classi abbandona](./img/abbandona.jpg)
 
-![Diagramma delle classi gioca](./img/gioca.png)
+![Diagramma delle classi gioca](./img/gioca.jpg)
 
-![Diagramma delle classi tempo](./img/movimenti.png)
+![Diagramma delle classi tempo](./img/movimenti.jpg)
 
-![Diagramma delle classi movimenti](./img/qualimosse.png)
+![Diagramma delle classi movimenti](./img/qualimosse.jpg)
 
-![Diagramma delle classi qualimosse](./img/tempo.png)
+![Diagramma delle classi qualimosse](./img/tempo.jpg)
 
 
 Successivamente abbiamo rappresentato i **diagrammi di sequenza per le user story** considerate più importanti, che mostrano l’interazione tra oggetti con enfasi sulla sequenza dei messaggi e documenta, dal punto di vista del software, il comportamento di un gruppo di oggetti che realizzano un singolo scenario di utilizzo del sistema.
