@@ -89,7 +89,7 @@ class FunzioniPartitaTest {
     }
 
     @Test
-    @DisplayName("Verifichiamo se una mossa è disponibile con una pedina appartenente al giocatore")
+    @DisplayName("Verifichiamo se una mossa non è disponibile verso una cella inesistente")
     void testIsAvailableErr() {
         Boolean result = fp.isAvailable(true, new int[]{dim, 0}, new int[]{dim + 1, dim + 1});
         assertFalse(result,

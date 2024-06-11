@@ -96,15 +96,14 @@ public class Utilities {
     int result = 0;
     for (char letter : letters.toCharArray()) {
         if (letter >= 'A' && letter <= 'G') {
-            result += letter - 'A';
+          result += letter - 'A';
         } else if (letter >= 'a' && letter <= 'g') {
-            result += letter - 'a';
-        } else {
-          result = -1;
+          result += letter - 'a';
+        } else if (letter < '1' || letter > '7'){
+          return -1;
         }
     }
     return result;
-
   }
 
   /**
